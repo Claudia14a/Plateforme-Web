@@ -1,0 +1,161 @@
+:root {
+  --showcase-bg: #ffffff;
+  --showcase-text: #1b2430;
+  --showcase-muted: #4a5565;
+  --showcase-accent: #f0d64b;
+  --showcase-accent-hover: #e6c93a;
+  --showcase-on-accent: #1b2430;
+  --showcase-frame: #1b2430;
+  --showcase-base: #c9d0db;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --showcase-bg: #0e141b;
+    --showcase-text: #eef2f6;
+    --showcase-muted: #a9b4c2;
+    --showcase-frame: #2b3a4d;
+    --showcase-base: #3a4a60;
+  }
+}
+
+/* Section */
+.showcase {
+  background: var(--showcase-bg);
+  color: var(--showcase-text);
+  font-family: var(--nav-font, 'Inter', system-ui, sans-serif);
+  padding: 72px 0;
+}
+
+/* Container */
+.showcase__container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Row : 2 colonnes alignées horizontalement */
+.showcase__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 56px;
+}
+
+/* Colonne gauche */
+.showcase__title {
+  margin: 0 0 16px;
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.8rem, 3vw, 2.7rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.showcase__subtitle {
+  margin: 0 0 28px;
+  color: var(--showcase-muted);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.showcase__btn {
+  display: inline-flex;
+  align-items: center;
+  height: 52px;
+  padding: 0 32px;
+  border: 0;
+  border-radius: 15px; /* bouton arrondi */
+  background: var(--showcase-accent);
+  color: var(--showcase-on-accent);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.showcase__btn:hover {
+  background: var(--showcase-accent-hover);
+  transform: translateY(-2px);
+}
+
+.showcase__btn:focus-visible {
+  outline: 2px solid var(--showcase-text);
+  outline-offset: 3px;
+}
+
+/* Colonne droite : ordinateur portable */
+.showcase__laptop {
+  width: 100%;
+  max-width: 560px;
+  margin-left: auto;
+}
+
+/* Écran : cadre sombre arrondi */
+.showcase__screen {
+  padding: 10px;
+  border-radius: 18px 18px 0 0;
+  background: var(--showcase-frame);
+  box-shadow: 0 24px 48px rgba(15, 25, 40, 0.25);
+}
+
+.showcase__display {
+  aspect-ratio: 16 / 10;
+  border-radius: 8px;
+  background-size: cover;
+  background-position: top center;
+  background-repeat: no-repeat;
+}
+
+/* Base du portable */
+.showcase__base {
+  position: relative;
+  width: 112%;
+  height: 14px;
+  margin-left: -6%;
+  border-radius: 0 0 18px 18px;
+  background: var(--showcase-base);
+  box-shadow: 0 10px 20px rgba(15, 25, 40, 0.18);
+}
+
+.showcase__base::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 18%;
+  height: 5px;
+  border-radius: 0 0 8px 8px;
+  background: rgba(0, 0, 0, 0.18);
+  transform: translateX(-50%);
+}
+
+/* Tablette et mobile : colonnes empilées */
+@media (max-width: 1024px) {
+  .showcase {
+    padding: 52px 0;
+  }
+
+  .showcase__row {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .showcase__laptop {
+    max-width: 520px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 560px) {
+  .showcase__btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .showcase * {
+    transition: none !important;
+  }
+}

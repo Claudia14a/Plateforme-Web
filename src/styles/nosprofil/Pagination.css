@@ -1,0 +1,129 @@
+/* Pagination partagée (pages Entreprises et Profils).
+   Les couleurs viennent des variables --co-* si elles existent, sinon de valeurs par défaut. */
+.pagination {
+  --pg-border: var(--co-border, #e3e7ee);
+  --pg-bg: var(--co-card-bg, #ffffff);
+  --pg-text: var(--co-text, #1b2430);
+  --pg-muted: var(--co-muted, #4a5565);
+  --pg-accent: var(--co-accent, #f0d64b);
+  --pg-accent-soft: var(--co-accent-soft, #fbf3c6);
+  --pg-navy: var(--co-navy, #222468);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* Previous à gauche, Next à droite */
+  gap: 16px;
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--pg-border);
+}
+
+/* Boutons Previous / Next */
+.pagination__nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--pg-border);
+  border-radius: 12px;
+  background: var(--pg-bg);
+  color: var(--pg-text);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.pagination__nav:hover:not(:disabled) {
+  background: var(--pg-accent);
+  border-color: var(--pg-accent);
+  color: var(--pg-navy);
+}
+
+.pagination__nav:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Numérotation au centre */
+.pagination__pages {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pagination__page {
+  min-width: 44px;
+  height: 44px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--pg-muted);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.pagination__page:hover:not([aria-current="page"]) {
+  background: var(--pg-accent-soft);
+  color: var(--pg-text);
+}
+
+.pagination__page[aria-current="page"] {
+  background: var(--pg-accent);
+  color: var(--pg-navy);
+  cursor: default;
+}
+
+.pagination__ellipsis {
+  min-width: 28px;
+  text-align: center;
+  color: var(--pg-muted);
+}
+
+.pagination__nav:focus-visible,
+.pagination__page:focus-visible {
+  outline: 2px solid var(--pg-navy);
+  outline-offset: 2px;
+}
+
+/* Indicateur compact : caché sur grand écran */
+.pagination__compact {
+  display: none;
+  margin: 0;
+  color: var(--pg-muted);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+/* Mobile : Previous | 1 / 3 | Next */
+@media (max-width: 640px) {
+  .pagination__pages {
+    display: none;
+  }
+
+  .pagination__compact {
+    display: block;
+  }
+
+  .pagination__nav {
+    padding: 0 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pagination * {
+    transition: none !important;
+  }
+}

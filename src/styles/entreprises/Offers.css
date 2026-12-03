@@ -1,0 +1,34 @@
+/* Ajouts pour la liste des offres de stage (page Entreprises) */
+
+button.company-card__link--button {
+  width: 100%;
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.ents-section-title {
+  margin: 0 0 8px;
+  color: var(--co-text);
+  font-size: clamp(1.4rem, 1rem + 1.2vw, 1.9rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.ents-section-text {
+  max-width: 62ch;
+  margin: 0 0 24px;
+  color: var(--co-muted);
+}
+
+.ents-offers {
+  padding-top: 48px;
+  border-top: 1px solid var(--co-border);
+  scroll-margin-top: 90px;
+}
+
+.ents-status {
+  padding: 40px 0;
+  color: var(--co-muted);
+  text-align: center;
+}

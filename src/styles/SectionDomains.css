@@ -1,0 +1,165 @@
+:root {
+  --domains-bg: #ffffff;
+  --domains-text: #1b2430;
+  --domains-border: #d5dbe5;
+  --domains-card-bg: #f6f8fb;
+  --domains-card-border: #e3e7ee;
+  --domains-accent: #f0d64b;
+  --domains-accent-soft: #fbf3c6;
+  --domains-on-accent: #1b2430;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --domains-bg: #0e141b;
+    --domains-text: #eef2f6;
+    --domains-border: #2b3a4d;
+    --domains-card-bg: #16202b;
+    --domains-card-border: #243040;
+    --domains-accent-soft: #2b2a14;
+  }
+}
+
+/* Section */
+.domains {
+  background: var(--domains-bg);
+  color: var(--domains-text);
+  font-family: var(--nav-font, 'Inter', system-ui, sans-serif);
+  padding: 64px 0;
+}
+
+/* Container */
+.domains__container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* En-tête : titre à gauche, bouton à droite */
+.domains__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.domains__heading {
+  margin: 0;
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.7rem, 2.6vw, 2.3rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.domains__viewall {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 22px;
+  border: 1px solid var(--domains-border);
+  border-radius: 15px; /* bouton arrondi */
+  background: transparent;
+  color: var(--domains-text);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.domains__viewall:hover {
+  background: var(--domains-accent);
+  border-color: var(--domains-accent);
+  color: var(--domains-on-accent);
+}
+
+/* Row unique : 5 colonnes alignées horizontalement */
+.domains__row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Card : icône en haut, sous-titre en dessous */
+.domains__card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 32px 16px;
+  border: 1px solid var(--domains-card-border);
+  border-radius: 20px;
+  background: var(--domains-card-bg);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.domains__card:hover {
+  transform: translateY(-4px);
+  border-color: var(--domains-accent);
+  box-shadow: 0 12px 28px rgba(15, 25, 40, 0.1);
+}
+
+.domains__icon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  background: var(--domains-accent-soft);
+  color: var(--domains-text);
+  transition: background-color 0.2s ease;
+}
+
+.domains__card:hover .domains__icon {
+  background: var(--domains-accent);
+  color: var(--domains-on-accent);
+}
+
+.domains__label {
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.3;
+}
+
+.domains__viewall:focus-visible,
+.domains__card:focus-visible {
+  outline: 2px solid var(--domains-accent);
+  outline-offset: 3px;
+}
+
+/* Tablette : 3 colonnes */
+@media (max-width: 1024px) {
+  .domains {
+    padding: 48px 0;
+  }
+
+  .domains__row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Mobile : 2 colonnes */
+@media (max-width: 560px) {
+  .domains__row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .domains * {
+    transition: none !important;
+  }
+}

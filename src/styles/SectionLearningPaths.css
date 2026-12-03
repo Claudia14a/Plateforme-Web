@@ -1,0 +1,152 @@
+:root {
+  --paths-bg: #f6f8fb;
+  --paths-text: #1b2430;
+  --paths-muted: #4a5565;
+  --paths-card-bg: #ffffff;
+  --paths-card-border: #e3e7ee;
+  --paths-accent: #f0d64b;
+  --paths-accent-soft: #fbf3c6;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paths-bg: #0e141b;
+    --paths-text: #eef2f6;
+    --paths-muted: #a9b4c2;
+    --paths-card-bg: #16202b;
+    --paths-card-border: #243040;
+    --paths-accent-soft: #2b2a14;
+  }
+}
+
+/* Section */
+.paths {
+  background: var(--paths-bg);
+  color: var(--paths-text);
+  font-family: var(--nav-font, 'Inter', system-ui, sans-serif);
+  padding: 72px 0;
+}
+
+/* Container */
+.paths__container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Titre de la section */
+.paths__heading {
+  position: relative;
+  margin: 0 0 48px;
+  padding-bottom: 16px;
+  text-align: center;
+  font-size: clamp(1.1rem, 1.8vw, 1.4rem);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.paths__heading::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 56px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--paths-accent);
+  transform: translateX(-50%);
+}
+
+/* Row unique : 4 colonnes alignées horizontalement, avec un espace */
+.paths__row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Card : image, icône centrée, titre, sous-titre */
+.paths__card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  background: var(--paths-card-bg);
+  border: 1px solid var(--paths-card-border);
+  border-radius: 20px;
+  text-align: center;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.paths__card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px rgba(15, 25, 40, 0.12);
+}
+
+.paths__media {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+}
+
+/* Icône centrée, à cheval sur le bas de l'image */
+.paths__icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-top: -28px;
+  border: 4px solid var(--paths-card-bg);
+  border-radius: 50%;
+  background: var(--paths-accent);
+  color: #1b2430;
+  box-shadow: 0 6px 16px rgba(15, 25, 40, 0.15);
+}
+
+.paths__body {
+  padding: 16px 20px 28px;
+}
+
+.paths__title {
+  margin: 0 0 6px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.paths__text {
+  margin: 0;
+  color: var(--paths-muted);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+/* Tablette : 2 colonnes */
+@media (max-width: 1024px) {
+  .paths {
+    padding: 56px 0;
+  }
+
+  .paths__row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile : 1 colonne */
+@media (max-width: 560px) {
+  .paths__row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paths * {
+    transition: none !important;
+  }
+}

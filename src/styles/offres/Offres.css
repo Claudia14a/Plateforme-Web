@@ -1,0 +1,329 @@
+/* ===================== Page « Offres de stage » ===================== */
+
+/* ---------- Hero ---------- */
+.offres-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #fff;
+  padding: 9rem 0 4.5rem;
+  background: linear-gradient(135deg, #14154a 0%, #222468 55%, #0f766e 140%);
+}
+
+.offres-hero::before,
+.offres-hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.offres-hero::before {
+  width: 34rem;
+  height: 34rem;
+  top: -15rem;
+  right: -10rem;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.15), transparent 68%);
+}
+
+.offres-hero::after {
+  width: 26rem;
+  height: 26rem;
+  bottom: -14rem;
+  left: -9rem;
+  background: radial-gradient(circle, rgba(45, 212, 191, 0.24), transparent 70%);
+}
+
+.offres-hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.35rem 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.offres-hero__title {
+  max-width: 22ch;
+  margin: 1.1rem 0 0.9rem;
+  font-size: clamp(2rem, 4.6vw, 3.4rem);
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.offres-hero__title span {
+  background: linear-gradient(90deg, #5eead4, #a5b4fc);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.offres-hero__text {
+  max-width: 58ch;
+  margin: 0 0 2rem;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* Recherche */
+.offres-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 44rem;
+  padding: 0.4rem 0.4rem 0.4rem 1.1rem;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 18px 40px rgba(8, 9, 45, 0.35);
+}
+
+.offres-search:focus-within {
+  outline: 3px solid rgba(94, 234, 212, 0.65);
+  outline-offset: 2px;
+}
+
+.offres-search__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.offres-search__icon {
+  flex: none;
+  color: #6b7280;
+}
+
+.offres-search__input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.85rem 0.25rem;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 1rem;
+  color: #111827;
+}
+
+.offres-search__input:focus {
+  outline: none;
+}
+
+.offres-search__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex: none;
+  padding: 0.85rem 1.35rem;
+  border: 0;
+  border-radius: 12px;
+  background: #0f766e;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.offres-search__btn:hover {
+  background: #0d9488;
+  transform: translateY(-1px);
+}
+
+/* Domaines populaires */
+.offres-hero__quick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+.offres-hero__quick-label {
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.offres-chip-link {
+  padding: 0.4rem 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.offres-chip-link:hover,
+.offres-chip-link.is-active {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+/* Chiffres clés */
+.offres-hero__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem 2.75rem;
+  margin: 2.75rem 0 0;
+  padding-top: 1.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.offres-stat {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.offres-stat > svg {
+  flex: none;
+  padding: 0.6rem;
+  box-sizing: content-box;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* dt (libellé) puis dd (nombre) dans le HTML ; le nombre s'affiche au-dessus */
+.offres-stat > div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.offres-stat dd {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.offres-stat dt {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* ---------- Filtres actifs et tri ---------- */
+.offres-active {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.offres-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.4rem 0.3rem 0.8rem;
+  border-radius: 999px;
+  background: #eef0ff;
+  color: #222468;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.offres-pill__remove {
+  display: inline-grid;
+  place-items: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(34, 36, 104, 0.12);
+  color: inherit;
+  cursor: pointer;
+}
+
+.offres-pill__remove:hover {
+  background: rgba(34, 36, 104, 0.25);
+}
+
+.offres-clear {
+  border: 0;
+  background: none;
+  color: #0f766e;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.offres-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}
+
+.offres-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.9rem;
+  color: #4b5563;
+}
+
+.offres-sort select {
+  padding: 0.5rem 0.8rem;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  background: #fff;
+  font: inherit;
+  color: #111827;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 640px) {
+  .offres-hero {
+    padding: 7.5rem 0 3rem;
+  }
+
+  .offres-search {
+    flex-wrap: wrap;
+    padding: 0.6rem;
+  }
+
+  .offres-search__icon {
+    display: none;
+  }
+
+  .offres-search__input {
+    flex-basis: 100%;
+    padding: 0.7rem 0.5rem;
+  }
+
+  .offres-search__btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .offres-hero__stats {
+    gap: 1.25rem 1.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .offres-search__btn,
+  .offres-chip-link {
+    transition: none;
+  }
+}

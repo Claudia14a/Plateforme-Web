@@ -1,0 +1,7 @@
+/* Entrée du méga menu correspondant au filtre actuellement appliqué sur /offres */
+.mega__link.is-active {
+  font-weight: 600;
+  color: #222468;
+  background: rgba(34, 36, 104, 0.08);
+  border-radius: 8px;
+}

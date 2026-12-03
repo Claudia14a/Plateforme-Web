@@ -1,0 +1,183 @@
+:root {
+  --testimonials-bg: #f6f8fb;
+  --testimonials-text: #1b2430;
+  --testimonials-muted: #4a5565;
+  --testimonials-border: #d5dbe5;
+  --testimonials-card-bg: #ffffff;
+  --testimonials-card-border: #e3e7ee;
+  --testimonials-accent: #f0d64b;
+  --testimonials-on-accent: #1b2430;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --testimonials-bg: #0e141b;
+    --testimonials-text: #eef2f6;
+    --testimonials-muted: #a9b4c2;
+    --testimonials-border: #2b3a4d;
+    --testimonials-card-bg: #16202b;
+    --testimonials-card-border: #243040;
+  }
+}
+
+/* Section */
+.testimonials {
+  background: var(--testimonials-bg);
+  color: var(--testimonials-text);
+  font-family: var(--nav-font, 'Inter', system-ui, sans-serif);
+  padding: 72px 0;
+}
+
+/* Container */
+.testimonials__container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* En-tête : titre à gauche, bouton à droite */
+.testimonials__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.testimonials__heading {
+  margin: 0;
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.6rem, 2.6vw, 2.3rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.testimonials__viewall {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 22px;
+  border: 1px solid var(--testimonials-border);
+  border-radius: 15px; /* bouton arrondi */
+  background: transparent;
+  color: var(--testimonials-text);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.testimonials__viewall:hover {
+  background: var(--testimonials-accent);
+  border-color: var(--testimonials-accent);
+  color: var(--testimonials-on-accent);
+}
+
+.testimonials__viewall:focus-visible {
+  outline: 2px solid var(--testimonials-accent);
+  outline-offset: 3px;
+}
+
+/* Row : 3 colonnes alignées horizontalement */
+.testimonials__row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Card d'avis */
+.testimonials__card {
+  display: flex;
+  flex-direction: column;
+  padding: 28px;
+  background: var(--testimonials-card-bg);
+  border: 1px solid var(--testimonials-card-border);
+  border-radius: 20px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.testimonials__card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px rgba(15, 25, 40, 0.1);
+}
+
+.testimonials__quote-icon {
+  margin-bottom: 16px;
+  color: var(--testimonials-accent);
+  fill: var(--testimonials-accent);
+}
+
+/* Sous-titre : texte de l'avis */
+.testimonials__text {
+  flex: 1; /* pousse l'auteur en bas, cards de même hauteur */
+  margin: 0 0 24px;
+  color: var(--testimonials-muted);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+/* Auteur : photo ronde à gauche, identité à droite */
+.testimonials__author {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-top: 20px;
+  border-top: 1px solid var(--testimonials-card-border);
+}
+
+.testimonials__avatar {
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.testimonials__identity {
+  min-width: 0;
+}
+
+.testimonials__name {
+  margin: 0 0 2px;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.testimonials__school {
+  margin: 0;
+  color: var(--testimonials-muted);
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+/* Tablette et mobile : une colonne */
+@media (max-width: 900px) {
+  .testimonials {
+    padding: 56px 0;
+  }
+
+  .testimonials__row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .testimonials__header {
+    flex-wrap: wrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .testimonials * {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,189 @@
+:root {
+  --features-bg: #ffffff;
+  --features-text: #1b2430;
+  --features-muted: #4a5565;
+  --features-card-bg: #ffffff;
+  --features-card-border: #e3e7ee;
+  --features-icon-bg: #222468;
+  --features-icon-color: #f0d64b;
+  --features-accent: #f0d64b;
+  --features-accent-hover: #e6c93a;
+  --features-on-accent: #1b2430;
+  --features-btn-bg: #553ecc;
+  --features-btn-bg-hover: #4630b3;
+  --features-container-bg: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --features-bg: #0e141b;
+    --features-text: #eef2f6;
+    --features-muted: #a9b4c2;
+    --features-card-bg: #16202b;
+    --features-card-border: #243040;
+    --features-icon-bg: rgba(240, 214, 75, 0.16);
+    --features-container-bg: #16202b;
+  }
+}
+
+.features,
+.features *,
+.features *::before,
+.features *::after {
+  box-sizing: border-box;
+}
+
+/* Section : le container gère le chevauchement */
+.features {
+  background: transparent;
+  color: var(--features-text);
+  font-family: var(--nav-font, 'Inter', system-ui, sans-serif);
+  padding: 0 24px 48px;
+  position: relative;
+  z-index: 2; /* au-dessus de la section précédente */
+}
+
+/* Container qui dépasse vers le haut */
+.features__container {
+  position: relative;
+  max-width: 1280px;
+  margin: -40px auto 0; /* chevauchement sur la section du dessus */
+  padding: 20px 24px;
+  background: var(--features-container-bg);
+  border-radius: 16px;
+  border: 1px solid var(--features-card-border);
+  box-shadow: 0 8px 24px rgba(15, 25, 40, 0.06);
+}
+
+/* Row : 3 colonnes + bouton, centrés verticalement */
+.features__row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  align-items: center; /* le bouton est centré par rapport aux cards */
+  gap: 24px;
+  margin: 0;
+}
+
+/* Card */
+.features__card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  height: 100%; /* toutes les cards ont la même hauteur */
+  padding: 20px 24px;
+  background: var(--features-card-bg);
+  border-radius: 16px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.features__card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(15, 25, 40, 0.12);
+}
+
+/* Icône à gauche */
+.features__icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--features-icon-bg);
+  color: var(--features-icon-color);
+}
+
+/* Titre + sous-titre */
+.features__title {
+  margin: 0 0 4px;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.features__text {
+  margin: 0;
+  color: var(--features-muted);
+  font-size: 0.92rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* Wrapper du bouton (si tu en as un) */
+.features__action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Bouton à droite */
+.features__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center; /* centré si le bouton est directement dans la grille */
+  height: 52px;
+  padding: 0 32px;
+  border: 0;
+  border-radius: 15px;
+  background: var(--features-btn-bg);
+  color: #ffffff;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.features__btn:hover {
+  background: var(--features-btn-bg-hover);
+  transform: translateY(-2px);
+}
+
+.features__btn:focus-visible {
+  outline: 2px solid var(--features-text);
+  outline-offset: 3px;
+}
+
+/* Tablette : cards empilées, bouton centré en dessous */
+@media (max-width: 1024px) {
+  .features__row {
+    grid-template-columns: 1fr;
+  }
+
+  .features__action {
+    justify-self: center;
+  }
+
+  .features__row > .features__btn {
+    justify-self: center;
+  }
+}
+
+/* Mobile */
+@media (max-width: 720px) {
+  .features {
+    padding: 0 16px 32px;
+  }
+
+  .features__container {
+    margin-top: -30px;
+    padding: 16px;
+  }
+
+  .features__action,
+  .features__btn {
+    width: 100%;
+  }
+
+  .features__row > .features__btn {
+    justify-self: stretch;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .features * {
+    transition: none !important;
+  }
+}

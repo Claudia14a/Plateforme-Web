@@ -1,0 +1,224 @@
+:root {
+  --why-bg: #f6f8fb;
+  --why-text: #1b2430;
+  --why-muted: #4a5565;
+  --why-card-bg: #ffffff;
+  --why-card-border: #e3e7ee;
+  --why-accent: #f0d64b;
+  --why-accent-hover: #e6c93a;
+  --why-accent-soft: #fbf3c6;
+  --why-on-accent: #1b2430;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --why-bg: #0e141b;
+    --why-text: #eef2f6;
+    --why-muted: #a9b4c2;
+    --why-card-bg: #16202b;
+    --why-card-border: #243040;
+    --why-accent-soft: #2b2a14;
+  }
+}
+
+/* Section */
+.why {
+  background: var(--why-bg);
+  color: var(--why-text);
+  font-family: var(--nav-font, 'Inter', system-ui, sans-serif);
+  padding: 80px 0;
+}
+
+/* Container */
+.why__container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Row unique : 3 colonnes alignées, sans espace entre elles */
+.why__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.4fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 0;
+}
+
+/* Colonne 1 */
+.why__title {
+  margin: 0 0 16px;
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.9rem, 3vw, 2.7rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.why__subtitle {
+  margin: 0 0 28px;
+  color: var(--why-muted);
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+.why__btn {
+  display: inline-flex;
+  align-items: center;
+  height: 52px;
+  padding: 0 32px;
+  border: 0;
+  border-radius: 15px; /* bouton arrondi */
+  background: var(--why-accent);
+  color: var(--why-on-accent);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.why__btn:hover {
+  background: var(--why-accent-hover);
+  transform: translateY(-2px);
+}
+
+.why__btn:focus-visible {
+  outline: 2px solid var(--why-text);
+  outline-offset: 3px;
+}
+
+/* 5 cards : icône à gauche, titre + sous-titre à côté */
+.why__cards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 36px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.why__card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  background: var(--why-card-bg);
+  border: 1px solid var(--why-card-border);
+  border-radius: 16px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.why__card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(15, 25, 40, 0.08);
+}
+
+.why__card-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--why-accent-soft);
+  color: var(--why-text);
+}
+
+.why__card-title {
+  margin: 0 0 2px;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.why__card-text {
+  margin: 0;
+  color: var(--why-muted);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+/* Colonne 3 : images rondes */
+.why__images {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  margin-left: auto;
+  aspect-ratio: 1 / 1;
+}
+
+.why__img {
+  position: absolute;
+  display: block;
+  box-sizing: border-box;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 6px solid var(--why-bg); /* sépare les cercles qui se chevauchent */
+  background: #222468;
+  box-shadow: 0 12px 28px rgba(15, 25, 40, 0.18);
+}
+
+.why__img--lg {
+  width: 74%;
+  right: 0;
+  top: 10%;
+}
+
+.why__img--sm1 {
+  width: 30%;
+  left: 2%;
+  top: 2%;
+}
+
+.why__img--sm2 {
+  width: 36%;
+  left: 8%;
+  bottom: 0;
+}
+
+/* Tablette : la colonne vide disparaît */
+@media (max-width: 1024px) {
+  .why {
+    padding: 56px 0;
+  }
+
+  .why__row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .why__col--spacer {
+    display: none;
+  }
+
+  .why__col--content {
+    padding-right: 24px;
+  }
+}
+
+/* Grande image ronde en haut, centrée */
+.why__img--lg {
+  width: 68%;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+}
+
+/* Deux petites images rondes en bas, côte à côte */
+.why__img--sm1 {
+  width: 34%;
+  left: 12%;
+  bottom: 0;
+}
+
+.why__img--sm2 {
+  width: 34%;
+  right: 12%;
+  bottom: 0;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .why * {
+    transition: none !important;
+  }
+}

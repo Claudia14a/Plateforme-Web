@@ -1,0 +1,260 @@
+:root {
+    --hero-bg: #f6f8fb;
+    --hero-text: #1b2430;
+    --hero-title: #ffffff;
+    --hero-title-accent: #e6bf4a;
+    --hero-subtitle: #eef5fb;
+    --hero-muted: #4a5565;
+    --hero-card-bg: #ffffff;
+    --hero-card-border: #e3e7ee;
+    --hero-accent: #f0d64b;
+    --hero-accent-hover: #e6c93a;
+    --hero-accent-soft: #fbf3c6;
+    --hero-on-accent: #1b2430;
+    --hero-overlay: rgba(246, 248, 251, 0.88);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --hero-bg: #0e141b;
+        --hero-text: #eef2f6;
+        --hero-muted: #a9b4c2;
+        --hero-card-bg: #16202b;
+        --hero-card-border: #243040;
+        --hero-accent-soft: #2b2a14;
+    }
+}
+
+/* Section */
+.hero {
+    color: var(--hero-text);
+    font-family: var(--nav-font, 'Inter', system-ui, sans-serif);
+    /* padding: 72px 0; */
+    padding: calc(var(--nav-height) + 72px) 0 72px;
+
+    /* Image de fond + voile de lisibilité */
+    background-color: var(--hero-bg);
+    /* couleur de secours */
+    background-image:
+        url("../assets/hero-bg.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Container */
+.hero__container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* Row : 3 colonnes alignées horizontalement */
+.hero__row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: center;
+    gap: 40px;
+}
+
+/* Colonne 1 : plus proche de l'image, et remontée (ordinateur uniquement) */
+@media (min-width: 1025px) {
+    .hero__col--content {
+        margin-right: -24px;
+        transform: translateY(-40px);
+    }
+}
+
+/* Colonne gauche */
+.hero__title {
+  margin: 0 0 16px;
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: clamp(2rem, 3.2vw, 2.9rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--hero-title);
+}
+
+.hero__title-accent {
+  color: var(--hero-title-accent);
+}
+
+.hero__subtitle {
+  margin: 0 0 32px;
+  color: var(--hero-subtitle);
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+.hero__btn {
+    display: inline-flex;
+    align-items: center;
+    height: 52px;
+    padding: 0 32px;
+    border: 0;
+    border-radius: 15px;
+    /* bouton arrondi */
+    background: var(--hero-accent);
+    color: var(--hero-on-accent);
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.hero__btn:hover {
+    background: var(--hero-accent-hover);
+    transform: translateY(-2px);
+}
+
+.hero__btn:focus-visible {
+    outline: 2px solid var(--hero-text);
+    outline-offset: 3px;
+}
+
+/* Colonne centrale : image */
+.hero__img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 24px;
+}
+
+/* Image collée au bord bas de la section (ordinateur uniquement) */
+@media (min-width: 1025px) {
+    .hero {
+        padding-bottom: 0;
+        /* supprime l'espace sous la section */
+    }
+
+    .hero__col--image {
+        align-self: end;
+        /* l'image se place tout en bas de la colonne */
+    }
+
+    .hero__img {
+        border-radius: 24px 24px 0 0;
+        /* coins arrondis en haut, droits en bas */
+    }
+}
+
+/* Colonne droite : cards verticales */
+.hero__cards {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+    /* espace entre les cards */
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.hero__card {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px;
+    background: var(--hero-card-bg);
+    border: 1px solid var(--hero-card-border);
+    border-radius: 16px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hero__card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(15, 25, 40, 0.08);
+}
+
+/* Cards collées à l'image et placées au-dessus (ordinateur uniquement) */
+@media (min-width: 1025px) {
+    .hero__col--cards {
+        position: relative;
+        z-index: 2;
+        /* au-dessus de l'image */
+        margin-left: -80px;
+        /* 40px de gap supprimés + 40px de chevauchement */
+    }
+
+    .hero__card {
+        box-shadow: 0 12px 28px rgba(15, 25, 40, 0.15);
+        /* détache les cards de l'image */
+    }
+
+    /* Cards 1 et 3 alignées, card 2 décalée vers la droite */
+    .hero__card:nth-child(2) {
+        margin-left: 40px;
+    }
+}
+
+.hero__card-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: var(--hero-accent-soft);
+    color: var(--hero-text);
+}
+
+.hero__card-title {
+    margin: 0 0 4px;
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.hero__card-text {
+    margin: 0;
+    color: var(--hero-muted);
+    font-size: 0.92rem;
+    line-height: 1.5;
+}
+
+/* Tablette : contenu + image, cards en dessous */
+@media (max-width: 1024px) {
+    .hero {
+       padding: calc(var(--nav-height) + 48px) 0 48px;
+    }
+
+    .hero__row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hero__col--cards {
+        grid-column: 1 / -1;
+    }
+
+    .hero__cards {
+        flex-direction: row;
+    }
+
+    .hero__card {
+        flex: 1;
+    }
+}
+
+/* Mobile : tout en une colonne */
+@media (max-width: 720px) {
+    .hero__row {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .hero__cards {
+        flex-direction: column;
+    }
+
+    .hero__img {
+        aspect-ratio: 4 / 3;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero * {
+        transition: none !important;
+    }
+}

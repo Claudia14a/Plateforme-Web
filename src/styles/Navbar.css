@@ -1,0 +1,401 @@
+:root {
+  --nav-text: #ffffff;
+  --nav-muted: #eef5fb;
+  --nav-border: rgba(255, 255, 255, 0.15);
+  --nav-hover-bg: rgba(255, 255, 255, 0.12);
+  --nav-bg-solid: rgba(34, 36, 104, 0.97); /* fond après défilement */
+  --nav-panel-bg: #222468;                  /* panneau du menu mobile */
+  --nav-underline: #f0d64b;
+  --nav-height: 68px;
+  --nav-font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Barre fixe, transparente, au-dessus du Hero */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  font-family: var(--nav-font);
+  transition: background-color 0.3s ease, border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* Fond plein après défilement, menu mobile ou méga menu ouvert */
+.navbar.is-solid {
+  background: var(--nav-bg-solid);
+  border-bottom-color: var(--nav-border);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.navbar__inner {
+  max-width: 1280px;
+  height: var(--nav-height);
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+/* Logo (image) */
+.navbar__logo {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  margin-right: 64px; /* espace entre le logo et le menu */
+}
+
+.navbar__logo-img {
+  display: block;
+  height: 40px; /* ajustez selon votre logo */
+  width: auto;
+}
+
+/* Menu : poussé à droite */
+.navbar__nav {
+  margin-left: auto;
+}
+
+.navbar__list {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Liens + effet de soulignement */
+.navbar__link {
+  position: relative;
+  display: block;
+  padding: 8px 12px;
+  color: var(--nav-muted);
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.navbar__link::after {
+  content: '';
+  position: absolute;
+  left: 12px; /* aligné sur le texte (padding horizontal) */
+  right: 12px;
+  bottom: 2px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--nav-underline);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.25s ease;
+}
+
+.navbar__link:hover,
+.navbar__link--trigger.is-open {
+  color: var(--nav-underline);
+}
+
+.navbar__link:hover::after,
+.navbar__link--trigger.is-open::after {
+  transform: scaleX(1);
+}
+
+/* Accueil : toujours en jaune, avec soulignement */
+.navbar__link--home {
+  color: var(--nav-underline);
+}
+
+.navbar__link--home::after {
+  transform: scaleX(1);
+}
+
+/* Lien qui ouvre le méga menu (bouton stylé comme un lien) */
+.navbar__link--trigger {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.navbar__chevron {
+  transition: transform 0.25s ease;
+}
+
+.navbar__link--trigger.is-open .navbar__chevron {
+  transform: rotate(180deg);
+}
+
+/* Actions : recherche, inscription, compte (même style) */
+.navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.navbar__icon-btn,
+.navbar__toggle {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--nav-text);
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.navbar__icon-btn:hover,
+.navbar__toggle:hover {
+  background: var(--nav-hover-bg);
+}
+
+/* Focus clavier visible */
+.navbar a:focus-visible,
+.navbar button:focus-visible {
+  outline: 2px solid var(--nav-underline);
+  outline-offset: 2px;
+}
+
+/* Bouton burger : caché sur desktop */
+.navbar__toggle {
+  display: none;
+}
+
+/* ===== Méga menu « Offre de stage » (ordinateur) ===== */
+.mega {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--nav-bg-solid);
+  border-top: 1px solid var(--nav-border);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+}
+
+.mega.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.mega__inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 32px 24px 36px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.2fr);
+  gap: 40px;
+}
+
+.mega__heading {
+  margin: 0 0 16px;
+  color: var(--nav-underline);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.mega__list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mega__link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  color: var(--nav-muted);
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.mega__link:hover {
+  background: var(--nav-hover-bg);
+  color: var(--nav-underline);
+}
+
+.mega__link--plain {
+  padding-left: 14px;
+}
+
+.mega__icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: rgba(240, 214, 75, 0.16);
+  color: var(--nav-underline);
+}
+
+/* Carte mise en avant */
+.mega__feature {
+  align-self: stretch;
+  padding: 24px;
+  border-radius: 20px;
+  background: var(--nav-underline);
+  color: #1b2430;
+}
+
+.mega__badge {
+  margin: 0 0 10px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.mega__feature-title {
+  margin: 0 0 8px;
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.mega__feature-text {
+  margin: 0 0 20px;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.mega__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 15px;
+  background: #222468;
+  color: #ffffff;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.mega__cta:hover {
+  background: #161847;
+}
+
+/* Tablette / mobile */
+@media (max-width: 1024px) {
+  .navbar__logo {
+    margin-right: 0;
+  }
+
+  .navbar__toggle {
+    display: grid;
+  }
+
+  .navbar__nav {
+    position: absolute;
+    top: var(--nav-height);
+    left: 0;
+    right: 0;
+    margin: 0;
+    background: var(--nav-panel-bg);
+    border-bottom: 1px solid var(--nav-border);
+    padding: 8px 24px 16px;
+    max-height: calc(100vh - var(--nav-height));
+    overflow-y: auto;
+    display: none;
+  }
+
+  .navbar__nav.is-open {
+    display: block;
+  }
+
+  .navbar__list {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .navbar__link {
+    padding: 12px;
+    font-size: 1rem;
+  }
+
+  .navbar__link::after {
+    left: 12px;
+    right: auto;
+    width: 32px; /* trait court sous le texte dans le menu mobile */
+    bottom: 6px;
+  }
+
+  .navbar__link--trigger {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  /* Méga menu en accordéon dans le menu mobile */
+  .mega {
+    position: static;
+    display: none;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    background: transparent;
+    border-top: 0;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .mega.is-open {
+    display: block;
+  }
+
+  .mega__inner {
+    display: block;
+    padding: 4px 0 8px 12px;
+  }
+
+  .mega__col {
+    margin-bottom: 12px;
+  }
+
+  .mega__feature {
+    display: none;
+  }
+
+  .navbar__actions {
+    margin-left: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar *,
+  .mega {
+    transition: none !important;
+  }
+}

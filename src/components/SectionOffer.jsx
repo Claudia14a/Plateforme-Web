@@ -4,7 +4,6 @@ import {
   Unlock,
   FileText,
   Headphones,
-  ArrowRight,
 } from "lucide-react";
 import offerImage from "../assets/offer.jpg"; // remplacez par votre image
 import "../styles/SectionOffer.css";
@@ -12,7 +11,7 @@ import "../styles/SectionOffer.css";
 const PERKS = [
   {
     icon: Percent,
-    title: "30 % de réduction",
+    title: "30 % ",
     text: "Sur votre première inscription",
   },
   {
@@ -33,11 +32,11 @@ const PERKS = [
 ];
 
 export default function SectionOffer({
-  label = "LIMITED TIME OFFER",
+  label = "Offre à durée limitée",
   title = "Votre premier stage, avec 30 % de réduction",
   subtitle = "Profitez de l'offre de lancement et accédez à toutes les offres, aux profils et aux outils d'accompagnement.",
-  ctaLabel = "Claim Offer",
-  onCtaClick = () => {},
+  badgeValue = "30 %",
+  badgeLabel = "de réduction",
 }) {
   return (
     <section className="offer" aria-labelledby="offer-title">
@@ -48,14 +47,15 @@ export default function SectionOffer({
           <span>{label}</span>
         </p>
 
-        {/* Un seul row : 3 colonnes alignées horizontalement */}
         <div className="offer__row">
-          {/* Colonne 1 : titre, sous-titre, 4 cards */}
+          {/* Colonne gauche : titre, sous-titre, cards */}
           <div className="offer__col offer__col--content">
-            <h2 id="offer-title" className="offer__title">
-              {title}
-            </h2>
-            <p className="offer__subtitle">{subtitle}</p>
+            <div className="offer__header">
+              <h2 id="offer-title" className="offer__title">
+                {title}
+              </h2>
+              <p className="offer__subtitle">{subtitle}</p>
+            </div>
 
             <ul className="offer__cards">
               {PERKS.map(({ icon: Icon, title: cardTitle, text }) => (
@@ -72,21 +72,21 @@ export default function SectionOffer({
             </ul>
           </div>
 
-          {/* Colonne 2 : bouton */}
-          <div className="offer__col offer__col--action">
-            <button type="button" className="offer__btn" onClick={onCtaClick}>
-              {ctaLabel}
-              <ArrowRight size={18} aria-hidden="true" />
-            </button>
-          </div>
-
-          {/* Colonne 3 : image */}
+          {/* Colonne droite : image + badge */}
           <div className="offer__col offer__col--image">
-            <img
-              src={offerImage}
-              alt="Offre de lancement pour les stagiaires"
-              className="offer__img"
-            />
+            <div className="offer__media">
+              <img
+                src={offerImage}
+                alt="Offre de lancement pour les stagiaires"
+                className="offer__img"
+                loading="lazy"
+                decoding="async"
+              />
+              <div className="offer__badge" aria-hidden="true">
+                <span className="offer__badge-value">{badgeValue}</span>
+                <span className="offer__badge-label">{badgeLabel}</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>

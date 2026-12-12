@@ -6,27 +6,38 @@
   --offer-card-bg: rgba(255, 255, 255, 0.08);
   --offer-card-border: rgba(255, 255, 255, 0.18);
   --offer-accent: #f0d64b;
-  --offer-accent-hover: #e6c93a;
   --offer-accent-soft: rgba(240, 214, 75, 0.16);
   --offer-on-accent: #222468;
 }
 
-/* Section */
+.offer,
+.offer *,
+.offer *::before,
+.offer *::after {
+  box-sizing: border-box;
+}
+
+/* Police unique pour toute la section */
+.offer {
+  font-family: var(--nav-font, 'Inter', system-ui, sans-serif);
+}
+
+/* ========== Section ========== */
 .offer {
   background: var(--offer-bg);
   color: var(--offer-text);
-  font-family: var(--nav-font, 'Inter', system-ui, sans-serif);
   padding: 72px 0;
+  overflow-x: clip;
 }
 
-/* Container */
+/* ========== Container ========== */
 .offer__container {
-  max-width: 1280px;
+  max-width: 1180px;
   margin: 0 auto;
-  padding: 0 24px;
+  padding-inline: max(24px, env(safe-area-inset-left)) max(24px, env(safe-area-inset-right));
 }
 
-/* Étiquette « LIMITED TIME OFFER » */
+/* ========== Étiquette ========== */
 .offer__label {
   display: inline-flex;
   align-items: center;
@@ -42,36 +53,43 @@
   text-transform: uppercase;
 }
 
-/* Row unique : 3 colonnes alignées horizontalement */
+/* ========== Row (desktop : 2 colonnes) ========== */
 .offer__row {
   display: grid;
-  grid-template-columns: minmax(0, 1.5fr) auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   align-items: center;
-  gap: 32px;
+  gap: 64px;
 }
 
-/* Colonne 1 */
+.offer__col {
+  min-width: 0;
+}
+
+/* ========== Colonne contenu ========== */
 .offer__title {
   margin: 0 0 16px;
   color: var(--offer-title);
-  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  font-size: clamp(1.9rem, 3vw, 2.7rem);
+  font-family: var(--nav-font, 'Inter', system-ui, sans-serif);
+  font-size: clamp(1.75rem, 3vw, 2.6rem);
   font-weight: 700;
   line-height: 1.2;
+  overflow-wrap: break-word;
+  text-wrap: balance;
 }
 
 .offer__subtitle {
+  max-width: 560px;
   margin: 0;
   color: var(--offer-text);
   font-size: 1.05rem;
   line-height: 1.65;
 }
 
-/* 4 cards : icône à gauche, titre + sous-titre à côté */
+/* ========== 4 cards ========== */
 .offer__cards {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  gap: 14px;
   margin: 32px 0 0;
   padding: 0;
   list-style: none;
@@ -81,16 +99,12 @@
   display: flex;
   align-items: center;
   gap: 14px;
+  min-width: 0;
   padding: 16px;
   background: var(--offer-card-bg);
   border: 1px solid var(--offer-card-border);
   border-radius: 16px;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.offer__card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
 }
 
 .offer__card-icon {
@@ -113,6 +127,7 @@
   color: var(--offer-title);
   font-size: 1rem;
   font-weight: 700;
+  overflow-wrap: break-word;
 }
 
 .offer__card-text {
@@ -120,52 +135,99 @@
   color: var(--offer-muted);
   font-size: 0.88rem;
   line-height: 1.4;
+  overflow-wrap: break-word;
 }
 
-/* Colonne 2 : bouton */
-.offer__col--action {
-  display: flex;
-  justify-content: center;
+/* Hover uniquement sur appareils avec souris */
+@media (hover: hover) {
+  .offer__card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+  }
 }
 
-.offer__btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  height: 56px;
-  padding: 0 32px;
-  border: 0;
-  border-radius: 15px; /* bouton arrondi */
-  background: var(--offer-accent);
-  color: var(--offer-on-accent);
-  font: inherit;
-  font-size: 1rem;
-  font-weight: 700;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.2s ease;
+/* ========== Colonne image ========== */
+.offer__media {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 440px;
+  margin-left: auto;
 }
 
-.offer__btn:hover {
-  background: var(--offer-accent-hover);
-  transform: translateY(-2px);
+/* Cadre jaune décalé derrière l'image */
+.offer__media::before {
+  content: "";
+  position: absolute;
+  inset: 20px -18px -18px 20px;
+  z-index: -1;
+  border: 2px solid var(--offer-accent);
+  border-radius: 28px;
 }
 
-.offer__btn:focus-visible {
-  outline: 2px solid #ffffff;
-  outline-offset: 3px;
-}
-
-/* Colonne 3 : image */
 .offer__img {
   display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 4 / 5;
   object-fit: cover;
   border-radius: 24px;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.35);
 }
 
-/* Tablette et mobile : colonnes empilées */
+/* Badge flottant */
+.offer__badge {
+  position: absolute;
+  left: -24px;
+  bottom: 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 14px 20px;
+  background: var(--offer-accent);
+  color: var(--offer-on-accent);
+  border-radius: 18px;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.3);
+  line-height: 1.1;
+}
+
+.offer__badge-value {
+  font-family: var(--nav-font, 'Inter', system-ui, sans-serif);
+  font-size: 1.9rem;
+  font-weight: 700;
+}
+
+.offer__badge-label {
+  margin-top: 4px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* ========================================================
+   LAPTOP (1025px – 1200px)
+   ======================================================== */
+@media (min-width: 1025px) and (max-width: 1200px) {
+  .offer__row {
+    gap: 48px;
+  }
+
+  .offer__media {
+    max-width: 400px;
+  }
+
+  .offer__card {
+    padding: 14px;
+    gap: 12px;
+  }
+}
+
+/* ========================================================
+   TABLETTE + MOBILE (<= 1024px)
+   Ordre : titre/sous-titre, image, cards
+   ======================================================== */
 @media (max-width: 1024px) {
   .offer {
     padding: 56px 0;
@@ -176,27 +238,149 @@
     gap: 32px;
   }
 
-  .offer__col--action {
-    justify-content: flex-start;
+  /* Les enfants du contenu deviennent des éléments de la grille,
+     ce qui permet de glisser l'image entre le sous-titre et les cards */
+  .offer__col--content {
+    display: contents;
+  }
+
+  .offer__header {
+    order: 1;
+  }
+
+  .offer__col--image {
+    order: 2;
+  }
+
+  .offer__cards {
+    order: 3;
+    margin-top: 0;
+  }
+
+  .offer__subtitle {
+    max-width: 680px;
+  }
+
+  /* Image en bandeau paysage, centrée */
+  .offer__media {
+    max-width: 640px;
+    margin-inline: auto;
+    padding-right: 14px;
+  }
+
+  .offer__media::before {
+    inset: 14px 0 -14px 14px;
+    border-radius: 26px;
   }
 
   .offer__img {
-    max-width: 520px;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 16 / 10;
+  }
+
+  .offer__badge {
+    left: 16px;
+    bottom: 20px;
   }
 }
 
-@media (max-width: 560px) {
+/* ========================================================
+   MOBILE (<= 720px)
+   ======================================================== */
+@media (max-width: 720px) {
+  .offer {
+    padding: 44px 0;
+  }
+
+  .offer__container {
+    padding-inline: max(16px, env(safe-area-inset-left)) max(16px, env(safe-area-inset-right));
+  }
+
+  .offer__label {
+    margin-bottom: 18px;
+    padding: 7px 14px;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+  }
+
+  .offer__row {
+    gap: 28px;
+  }
+
+  .offer__header {
+    text-align: center;
+  }
+
+  .offer__title {
+    font-size: clamp(1.6rem, 7vw, 2.1rem);
+  }
+
+  .offer__subtitle {
+    max-width: none;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .offer__media {
+    max-width: 460px;
+    padding-right: 10px;
+  }
+
+  .offer__media::before {
+    inset: 10px 0 -10px 10px;
+    border-radius: 20px;
+  }
+
+  .offer__img {
+    aspect-ratio: 4 / 3;
+    border-radius: 20px;
+  }
+
+  .offer__badge {
+    left: 10px;
+    bottom: 12px;
+    padding: 10px 14px;
+    border-radius: 14px;
+  }
+
+  .offer__badge-value {
+    font-size: 1.45rem;
+  }
+
+  .offer__badge-label {
+    font-size: 0.68rem;
+  }
+
+  /* Cards empilées, format horizontal compact */
   .offer__cards {
     grid-template-columns: 1fr;
+    gap: 10px;
   }
 
-  .offer__btn {
-    width: 100%;
-    justify-content: center;
+  .offer__card {
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .offer__card-icon {
+    width: 40px;
+    height: 40px;
   }
 }
 
+/* ========================================================
+   TRÈS PETITS ÉCRANS (<= 360px)
+   ======================================================== */
+@media (max-width: 360px) {
+  .offer__container {
+    padding-inline: 12px;
+  }
+
+  .offer__card {
+    padding: 12px;
+  }
+}
+
+/* ========== Accessibilité ========== */
 @media (prefers-reduced-motion: reduce) {
   .offer * {
     transition: none !important;

@@ -42,7 +42,7 @@ const PATHS = [
 ];
 
 export default function SectionLearningPaths({
-  heading = "POPULAR LEARNING PATHS",
+  heading = "Parcours populaires",
 }) {
   return (
     <section className="paths" aria-labelledby="paths-title">

@@ -24,23 +24,18 @@ export default function SectionHero({
   titleStart = "Trouvez le stage",
   titleHighlight = "qui lance votre carrière",
   subtitle = "Connectez-vous aux entreprises qui recrutent et passez de la formation à l'expérience professionnelle.",
-  ctaLabel = "Explore Courses",
-  onCtaClick = () => {},
 }) {
   return (
     <section id="accueil" className="hero" aria-labelledby="hero-title">
       <div className="hero__container">
         <div className="hero__row">
-          {/* Colonne gauche : titre, sous-titre, bouton */}
+          {/* Colonne gauche : titre et sous-titre */}
           <div className="hero__col hero__col--content">
             <h1 id="hero-title" className="hero__title">
               {titleStart}{" "}
               <span className="hero__title-accent">{titleHighlight}</span>
             </h1>
             <p className="hero__subtitle">{subtitle}</p>
-            <button type="button" className="hero__btn" onClick={onCtaClick}>
-              {ctaLabel}
-            </button>
           </div>
 
           {/* Colonne centrale : image */}
@@ -49,10 +44,14 @@ export default function SectionHero({
               src={heroImage}
               alt="Illustration de la plateforme de stages"
               className="hero__img"
+              width="640"
+              height="800"
+              decoding="async"
+              fetchPriority="high"
             />
           </div>
 
-          {/* Colonne droite : 3 cards verticales */}
+          {/* Colonne droite : 3 cards */}
           <div className="hero__col hero__col--cards">
             <ul className="hero__cards">
               {FEATURES.map(({ icon: Icon, title: cardTitle, text }) => (

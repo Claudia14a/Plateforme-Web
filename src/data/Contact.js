@@ -5,21 +5,21 @@ export const CONTACT_INFO = [
   {
     icon: Mail,
     title: "E-mail",
-    value: "contact@navikx.com",
-    href: "mailto:contact@navikx.com",
+    value: "marieclaudiarabaosoa@gmail.com",
+    href: "marieclaudiarabaosoa@gmail.com",
     hint: "Réponse sous 24 h ouvrées",
   },
   {
     icon: Phone,
     title: "Téléphone",
-    value: "+000 00 00 00 00",
-    href: "tel:+000000000000",
+    value: "+261349876711",
+    href: "tel:+261349876711",
     hint: "Du lundi au vendredi",
   },
   {
     icon: MapPin,
     title: "Adresse",
-    value: "Votre adresse, Ville, Pays",
+    value: "Lot 0204BH0021, Mahajannga, MADAGASCAR",
     hint: "Sur rendez-vous",
   },
   {

@@ -8,6 +8,7 @@
   --why-accent-hover: #e6c93a;
   --why-accent-soft: #fbf3c6;
   --why-on-accent: #1b2430;
+  --why-navy: #222468;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -21,64 +22,85 @@
   }
 }
 
-/* Section */
+.why,
+.why *,
+.why *::before,
+.why *::after {
+  box-sizing: border-box;
+}
+
+/* ========== Section ========== */
 .why {
   background: var(--why-bg);
   color: var(--why-text);
   font-family: var(--nav-font, 'Inter', system-ui, sans-serif);
-  padding: 80px 0;
+  padding: 64px 0;
+  overflow-x: clip;
 }
 
-/* Container */
+/* ========== Container ========== */
 .why__container {
-  max-width: 1280px;
+  max-width: 1180px;
   margin: 0 auto;
-  padding: 0 24px;
+  padding-inline: max(24px, env(safe-area-inset-left)) max(24px, env(safe-area-inset-right));
 }
 
-/* Row unique : 3 colonnes alignées, sans espace entre elles */
+/* ========== Row (desktop : 3 colonnes) ========== */
 .why__row {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.4fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.1fr) minmax(0, 1fr);
   align-items: center;
   gap: 0;
 }
 
-/* Colonne 1 */
+.why__col {
+  min-width: 0;
+}
+
+/* ========== Colonne 1 : contenu ========== */
 .why__title {
-  margin: 0 0 16px;
+  margin: 0 0 14px;
   font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  font-size: clamp(1.9rem, 3vw, 2.7rem);
+  font-size: clamp(1.75rem, 3vw, 2.6rem);
   font-weight: 700;
   line-height: 1.2;
+  overflow-wrap: break-word;
+  text-wrap: balance;
 }
 
 .why__subtitle {
-  margin: 0 0 28px;
+  max-width: 520px;
+  margin: 0 0 24px;
   color: var(--why-muted);
   font-size: 1.05rem;
-  line-height: 1.65;
+  line-height: 1.6;
 }
 
 .why__btn {
   display: inline-flex;
   align-items: center;
-  height: 52px;
+  justify-content: center;
+  min-height: 52px;
   padding: 0 32px;
   border: 0;
-  border-radius: 15px; /* bouton arrondi */
+  border-radius: 15px;
   background: var(--why-accent);
   color: var(--why-on-accent);
   font: inherit;
   font-size: 1rem;
   font-weight: 700;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
   transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
 .why__btn:hover {
   background: var(--why-accent-hover);
-  transform: translateY(-2px);
+}
+
+.why__btn:active {
+  transform: scale(0.98);
 }
 
 .why__btn:focus-visible {
@@ -86,12 +108,12 @@
   outline-offset: 3px;
 }
 
-/* 5 cards : icône à gauche, titre + sous-titre à côté */
+/* ========== 5 cards ========== */
 .why__cards {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  margin: 36px 0 0;
+  gap: 10px;
+  margin: 28px 0 0;
   padding: 0;
   list-style: none;
 }
@@ -100,33 +122,33 @@
   display: flex;
   align-items: center;
   gap: 16px;
-  padding: 16px 20px;
+  padding: 12px 18px;
   background: var(--why-card-bg);
   border: 1px solid var(--why-card-border);
   border-radius: 16px;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.why__card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba(15, 25, 40, 0.08);
-}
-
 .why__card-icon {
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  width: 44px;
-  height: 44px;
+  width: 42px;
+  height: 42px;
   border-radius: 12px;
   background: var(--why-accent-soft);
   color: var(--why-text);
+}
+
+.why__card-body {
+  min-width: 0;
 }
 
 .why__card-title {
   margin: 0 0 2px;
   font-size: 1rem;
   font-weight: 700;
+  overflow-wrap: break-word;
 }
 
 .why__card-text {
@@ -134,56 +156,211 @@
   color: var(--why-muted);
   font-size: 0.9rem;
   line-height: 1.45;
+  overflow-wrap: break-word;
 }
 
-/* Colonne 3 : images rondes */
+/* Hover uniquement sur appareils avec souris */
+@media (hover: hover) {
+  .why__btn:hover {
+    transform: translateY(-2px);
+  }
+
+  .why__card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(15, 25, 40, 0.08);
+  }
+}
+
+/* ========================================================
+   Colonne 3 : 3 images rondes collées (tangentes)
+   - grand cercle à droite
+   - petit cercle collé au-dessus à gauche
+   - petit cercle collé en dessous à gauche
+   Tout est en pourcentage : la composition garde ses
+   proportions et reste collée à toutes les tailles d'écran.
+   ======================================================== */
 .why__images {
   position: relative;
+  isolation: isolate;
   width: 100%;
-  max-width: 460px;
+  max-width: 520px;
   margin-left: auto;
   aspect-ratio: 1 / 1;
+}
+
+/* Grand disque jaune décalé derrière le grand cercle */
+.why__images::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 70%;
+  aspect-ratio: 1 / 1;
+  right: -4%;
+  top: 19%;
+  border-radius: 50%;
+  background: var(--why-accent);
+}
+
+/* Petit disque décoratif bleu nuit */
+.why__images::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 9%;
+  aspect-ratio: 1 / 1;
+  right: 6%;
+  top: 4%;
+  border-radius: 50%;
+  background: var(--why-navy);
 }
 
 .why__img {
   position: absolute;
   display: block;
-  box-sizing: border-box;
-  height: auto;
   aspect-ratio: 1 / 1;
+  height: auto;
   object-fit: cover;
   border-radius: 50%;
-  border: 6px solid var(--why-bg); /* sépare les cercles qui se chevauchent */
-  background: #222468;
-  box-shadow: 0 12px 28px rgba(15, 25, 40, 0.18);
+  border: 5px solid var(--why-bg);
+  background: var(--why-navy);
+  box-shadow: 0 14px 30px rgba(15, 25, 40, 0.18);
 }
 
+/* Grand cercle : centré verticalement, collé à droite */
 .why__img--lg {
-  width: 74%;
+  width: 70%;
   right: 0;
-  top: 10%;
+  top: 15%;
 }
 
+/* Petit cercle du haut : touche le grand cercle */
 .why__img--sm1 {
-  width: 30%;
-  left: 2%;
-  top: 2%;
+  width: 34%;
+  left: 7%;
+  top: 1%;
 }
 
+/* Petit cercle du bas : touche le grand cercle */
 .why__img--sm2 {
-  width: 36%;
-  left: 8%;
-  bottom: 0;
+  width: 34%;
+  left: 7%;
+  bottom: 1%;
 }
 
-/* Tablette : la colonne vide disparaît */
-@media (max-width: 1024px) {
+/* Badge flottant, à cheval sur le grand cercle */
+.why__badge {
+  position: absolute;
+  right: 4%;
+  bottom: 8%;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 60%;
+  padding: 10px 16px 10px 10px;
+  background: var(--why-card-bg);
+  border: 1px solid var(--why-card-border);
+  border-radius: 14px;
+  box-shadow: 0 10px 24px rgba(15, 25, 40, 0.18);
+}
+
+.why__badge-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--why-navy);
+  color: var(--why-accent);
+}
+
+.why__badge-text {
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+/* ========================================================
+   LAPTOP (1025px – 1280px)
+   ======================================================== */
+@media (min-width: 1025px) and (max-width: 1280px) {
   .why {
     padding: 56px 0;
   }
 
+  .why__container {
+    padding-inline: 32px;
+  }
+
   .why__row {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.08fr) minmax(0, 1fr);
+  }
+
+  .why__cards {
+    margin-top: 24px;
+  }
+
+  .why__card {
+    gap: 14px;
+    padding: 11px 16px;
+  }
+
+  .why__images {
+    max-width: 440px;
+  }
+}
+
+/* ========================================================
+   TABLETTE PAYSAGE (901px – 1024px) : 2 colonnes
+   ======================================================== */
+@media (min-width: 901px) and (max-width: 1024px) {
+  .why {
+    padding: 56px 0;
+  }
+
+  .why__container {
+    padding-inline: 28px;
+  }
+
+  .why__row {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 40px;
+  }
+
+  .why__col--spacer {
+    display: none;
+  }
+
+  .why__cards {
+    margin-top: 28px;
+  }
+
+  .why__card {
+    padding: 14px 16px;
+  }
+
+  .why__images {
+    max-width: 380px;
+    margin-inline: auto;
+  }
+}
+
+/* ========================================================
+   TABLETTE PORTRAIT (721px – 900px) : 1 colonne
+   ======================================================== */
+@media (min-width: 721px) and (max-width: 900px) {
+  .why {
+    padding: 56px 0;
+  }
+
+  .why__container {
+    padding-inline: max(28px, env(safe-area-inset-left)) max(28px, env(safe-area-inset-right));
+  }
+
+  .why__row {
+    grid-template-columns: 1fr;
+    gap: 48px;
   }
 
   .why__col--spacer {
@@ -191,32 +368,156 @@
   }
 
   .why__col--content {
-    padding-right: 24px;
+    text-align: center;
+  }
+
+  .why__subtitle {
+    max-width: 620px;
+    margin-inline: auto;
+  }
+
+  .why__cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 32px;
+    text-align: left;
+  }
+
+  .why__card {
+    padding: 14px 16px;
+  }
+
+  .why__card:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .why__images {
+    max-width: 460px;
+    margin-inline: auto;
   }
 }
 
-/* Grande image ronde en haut, centrée */
-.why__img--lg {
-  width: 68%;
-  left: 50%;
-  top: 0;
-  transform: translateX(-50%);
+/* ========================================================
+   MOBILE (<= 720px) : une seule colonne
+   ======================================================== */
+@media (max-width: 720px) {
+  .why {
+    padding: 40px 0;
+  }
+
+  .why__container {
+    padding-inline: max(16px, env(safe-area-inset-left)) max(16px, env(safe-area-inset-right));
+  }
+
+  .why__row {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .why__col--spacer {
+    display: none;
+  }
+
+  .why__title,
+  .why__subtitle {
+    text-align: center;
+  }
+
+  .why__title {
+    font-size: clamp(1.65rem, 7vw, 2.1rem);
+  }
+
+  .why__subtitle {
+    max-width: none;
+    margin-bottom: 24px;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .why__btn {
+    display: flex;
+    width: 100%;
+    max-width: 420px;
+    margin-inline: auto;
+  }
+
+  .why__cards {
+    gap: 10px;
+    margin-top: 28px;
+  }
+
+  .why__card {
+    gap: 14px;
+    padding: 14px 16px;
+  }
+
+  .why__card-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .why__card-text {
+    font-size: 0.88rem;
+  }
+
+  /* Même composition, simplement plus petite */
+  .why__images {
+    width: 100%;
+    max-width: 380px;
+    margin-inline: auto;
+  }
+
+  .why__img {
+    border-width: 4px;
+    box-shadow: 0 8px 20px rgba(15, 25, 40, 0.16);
+  }
+
+  .why__badge {
+    right: 2%;
+    bottom: 6%;
+    gap: 8px;
+    padding: 8px 12px 8px 8px;
+  }
+
+  .why__badge-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+  }
+
+  .why__badge-text {
+    font-size: 0.8rem;
+  }
 }
 
-/* Deux petites images rondes en bas, côte à côte */
-.why__img--sm1 {
-  width: 34%;
-  left: 12%;
-  bottom: 0;
+/* ========================================================
+   TRÈS PETITS ÉCRANS (<= 360px)
+   ======================================================== */
+@media (max-width: 360px) {
+  .why__container {
+    padding-inline: 12px;
+  }
+
+  .why__card {
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .why__btn {
+    padding: 0 20px;
+  }
+
+  .why__images {
+    max-width: 300px;
+  }
+
+  .why__badge-text {
+    font-size: 0.75rem;
+  }
 }
 
-.why__img--sm2 {
-  width: 34%;
-  right: 12%;
-  bottom: 0;
-}
-
-
+/* ========== Accessibilité ========== */
 @media (prefers-reduced-motion: reduce) {
   .why * {
     transition: none !important;

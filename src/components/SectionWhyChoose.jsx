@@ -39,25 +39,20 @@ const FEATURES = [
 ];
 
 export default function SectionWhyChoose({
-  title = "Why Choose NavikX?",
+  title = "Pourquoi choisir NavikX ?",
   subtitle = "Une plateforme pensée pour connecter étudiants et entreprises, simplement et en toute confiance.",
-  ctaLabel = "Learn More",
-  onCtaClick = () => {},
+  badgeLabel = "Entreprises vérifiées",
 }) {
   return (
     <section className="why" aria-labelledby="why-title">
       <div className="why__container">
-        {/* Un seul row : 3 colonnes collées (gap: 0) */}
         <div className="why__row">
-          {/* Colonne 1 : titre, sous-titre, bouton, puis les 5 cards */}
+          {/* Colonne 1 : titre, sous-titre, puis les 5 cards */}
           <div className="why__col why__col--content">
             <h2 id="why-title" className="why__title">
               {title}
             </h2>
             <p className="why__subtitle">{subtitle}</p>
-            <button type="button" className="why__btn" onClick={onCtaClick}>
-              {ctaLabel}
-            </button>
 
             <ul className="why__cards">
               {FEATURES.map(({ icon: Icon, title: cardTitle, text }) => (
@@ -77,24 +72,37 @@ export default function SectionWhyChoose({
           {/* Colonne 2 : vide */}
           <div className="why__col why__col--spacer" aria-hidden="true" />
 
-          {/* Colonne 3 : une grande image ronde + deux petites */}
+          {/* Colonne 3 : mosaïque d'images */}
           <div className="why__col why__col--images">
             <div className="why__images">
               <img
                 src={imageLarge}
                 alt="Étudiants en stage"
                 className="why__img why__img--lg"
+                loading="lazy"
+                decoding="async"
               />
               <img
                 src={imageSmall1}
                 alt="Entretien avec une entreprise"
                 className="why__img why__img--sm1"
+                loading="lazy"
+                decoding="async"
               />
               <img
                 src={imageSmall2}
                 alt="Travail en équipe"
                 className="why__img why__img--sm2"
+                loading="lazy"
+                decoding="async"
               />
+
+              <div className="why__badge">
+                <span className="why__badge-icon">
+                  <ShieldCheck size={20} aria-hidden="true" />
+                </span>
+                <span className="why__badge-text">{badgeLabel}</span>
+              </div>
             </div>
           </div>
         </div>

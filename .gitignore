@@ -1,7 +1,4 @@
 node_modules/
-__pycache__/
-*.pyc
-.env
-*.sqlite3
-media/
 dist/
+.env
+.env.*

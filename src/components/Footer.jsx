@@ -29,9 +29,9 @@ const HELP = [
 
 export default function Footer({
   description = "NavikX rapproche les étudiants et les entreprises : trouvez le stage qui vous correspond et lancez votre carrière en toute confiance.",
-  email = "contact@navikx.com",
-  phone = "+000 00 00 00 00",
-  address = "Votre adresse, Ville, Pays",
+  email = "marieclaudiarabaosoa@gmail.com",
+  phone = "*261349876711",
+  address = "Lot 0204BH0021 Cité Amborovy, Mahajanga I, MADAGASCAR",
 }) {
   return (
     <footer id="contact" className="footer">

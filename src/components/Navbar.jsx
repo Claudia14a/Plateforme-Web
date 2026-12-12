@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import {
   Menu,
@@ -30,7 +30,32 @@ const NAV_LINKS = [
 
 /* Contenu du méga menu : voir config/offresFilters.js (DOMAINES, DUREES, MODES) */
 
-const isDesktop = () => window.matchMedia("(min-width: 1025px)").matches;
+// Point de rupture : <= 1024px = menu mobile / tablette (iPad portrait et paysage inclus)
+const MOBILE_QUERY = "(max-width: 1024px)";
+// Appareil avec vrai survol (souris / trackpad). Faux sur téléphone, tablette tactile, iPad.
+const HOVER_QUERY = "(hover: hover) and (pointer: fine)";
+
+/* Hook : suit une media query et se met à jour (rotation, redimensionnement, iPad split view…) */
+function useMediaQuery(query) {
+  const [matches, setMatches] = useState(() =>
+    typeof window !== "undefined" ? window.matchMedia(query).matches : false,
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia(query);
+    const onChange = () => setMatches(mq.matches);
+    onChange();
+    if (mq.addEventListener) {
+      mq.addEventListener("change", onChange);
+      return () => mq.removeEventListener("change", onChange);
+    }
+    // Anciens Safari (iOS < 14)
+    mq.addListener(onChange);
+    return () => mq.removeListener(onChange);
+  }, [query]);
+
+  return matches;
+}
 
 export default function Navbar({
   onSignup = () => {},
@@ -40,6 +65,11 @@ export default function Navbar({
   const navigate = useNavigate();
   const location = useLocation();
   const { isAuthenticated } = useSession();
+  const isMobile = useMediaQuery(MOBILE_QUERY);
+  const canHover = useMediaQuery(HOVER_QUERY);
+  // Le méga menu s'ouvre au survol uniquement sur ordinateur avec souris
+  const hoverMenu = !isMobile && canHover;
+
   const [open, setOpen] = useState(false); // menu mobile
   const [megaOpen, setMegaOpen] = useState(false); // méga menu
   const [scrolled, setScrolled] = useState(false);
@@ -49,6 +79,7 @@ export default function Navbar({
   });
 
   const megaRef = useRef(null);
+  const toggleRef = useRef(null);
   const closeTimer = useRef(null);
 
   const openMega = () => {
@@ -62,10 +93,10 @@ export default function Navbar({
     closeTimer.current = setTimeout(() => setMegaOpen(false), 160);
   };
 
-  const closeAll = () => {
+  const closeAll = useCallback(() => {
     setOpen(false);
     setMegaOpen(false);
-  };
+  }, []);
 
   // Le méga menu filtre la page /offres : chaque entrée ajoute son filtre à l'adresse
   // (en conservant les autres filtres si on est déjà sur /offres).
@@ -125,6 +156,11 @@ export default function Navbar({
     navigate("/", { replace: true });
   };
 
+  const goDashboard = () => {
+    closeAll();
+    navigate("/dashboard");
+  };
+
   // Fond plein dès que la page défile
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
@@ -133,15 +169,40 @@ export default function Navbar({
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Échap ferme le menu mobile et le méga menu
+  // Changement de page ou d'ancre : on referme tout
+  useEffect(() => {
+    closeAll();
+  }, [location.pathname, location.search, location.hash, closeAll]);
+
+  // Rotation / redimensionnement : on repart d'un état propre quand le mode change
+  useEffect(() => {
+    closeAll();
+  }, [isMobile, closeAll]);
+
+  // Verrouille le défilement de la page derrière le menu mobile
+  useEffect(() => {
+    if (!open || !isMobile) return;
+    const { overflow } = document.body.style;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = overflow;
+    };
+  }, [open, isMobile]);
+
+  // Échap ferme le menu mobile et le méga menu, et rend le focus au bouton burger
   useEffect(() => {
     if (!open && !megaOpen) return;
-    const onKeyDown = (e) => e.key === "Escape" && closeAll();
+    const onKeyDown = (e) => {
+      if (e.key !== "Escape") return;
+      const wasMobileOpen = open;
+      closeAll();
+      if (wasMobileOpen) toggleRef.current?.focus();
+    };
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
-  }, [open, megaOpen]);
+  }, [open, megaOpen, closeAll]);
 
-  // Un clic en dehors ferme le méga menu
+  // Un appui en dehors ferme le méga menu (souris, doigt, stylet)
   useEffect(() => {
     if (!megaOpen) return;
     const onPointerDown = (e) => {
@@ -149,20 +210,30 @@ export default function Navbar({
         setMegaOpen(false);
       }
     };
-    document.addEventListener("mousedown", onPointerDown);
-    return () => document.removeEventListener("mousedown", onPointerDown);
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => document.removeEventListener("pointerdown", onPointerDown);
   }, [megaOpen]);
 
   useEffect(() => () => clearTimeout(closeTimer.current), []);
 
   return (
     <>
+      {/* Voile derrière le menu mobile (hors du header : le backdrop-filter casserait position: fixed) */}
+      {open && isMobile && (
+        <div className="navbar-backdrop" onClick={closeAll} aria-hidden="true" />
+      )}
+
       <header
         className={`navbar ${scrolled || open || megaOpen ? "is-solid" : ""}`}
       >
         <div className="navbar__inner">
           {/* Logo (gauche) */}
-          <a href="/" className="navbar__logo" aria-label="Accueil">
+          <a
+            href="/"
+            className="navbar__logo"
+            aria-label="Accueil"
+            onClick={closeAll}
+          >
             <img
               src={logo}
               alt="Nom de votre marque"
@@ -184,10 +255,12 @@ export default function Navbar({
                     key={href}
                     ref={megaRef}
                     className="navbar__item"
-                    onMouseEnter={() => isDesktop() && openMega()}
-                    onMouseLeave={() => isDesktop() && scheduleClose()}
+                    onMouseEnter={() => hoverMenu && openMega()}
+                    onMouseLeave={() => hoverMenu && scheduleClose()}
                     onBlur={(e) => {
-                      if (!e.currentTarget.contains(e.relatedTarget)) {
+                      // Navigation clavier sur ordinateur uniquement
+                      // (sur tactile, Safari ne donne pas le focus aux boutons)
+                      if (hoverMenu && !e.currentTarget.contains(e.relatedTarget)) {
                         setMegaOpen(false);
                       }
                     }}
@@ -201,7 +274,9 @@ export default function Navbar({
                       aria-controls="mega-menu"
                       aria-haspopup="true"
                       onClick={() =>
-                        isDesktop() ? openMega() : setMegaOpen(!megaOpen)
+                        // Souris : le survol ouvre déjà, le clic garde ouvert.
+                        // Tactile (téléphone, iPad) : le toucher ouvre / ferme.
+                        hoverMenu ? openMega() : setMegaOpen((v) => !v)
                       }
                     >
                       {label}
@@ -222,26 +297,26 @@ export default function Navbar({
                           <h3 className="mega__heading">Par domaine</h3>
                           <ul className="mega__list">
                             {DOMAINES.map(({ key, icon: Icon, label: l }) => (
-                                <li key={key}>
-                                  <a
-                                    href={filterHref("domaine", key)}
-                                    className={`mega__link ${isFilterActive("domaine", key) ? "is-active" : ""}`}
-                                    aria-current={isFilterActive("domaine", key) ? "true" : undefined}
-                                    onClick={(e) => goFilter(e, "domaine", key)}
-                                  >
-                                    <span className="mega__icon">
-                                      <Icon size={18} aria-hidden="true" />
-                                    </span>
-                                    {l}
-                                  </a>
-                                </li>
+                              <li key={key}>
+                                <a
+                                  href={filterHref("domaine", key)}
+                                  className={`mega__link ${isFilterActive("domaine", key) ? "is-active" : ""}`}
+                                  aria-current={isFilterActive("domaine", key) ? "true" : undefined}
+                                  onClick={(e) => goFilter(e, "domaine", key)}
+                                >
+                                  <span className="mega__icon">
+                                    <Icon size={18} aria-hidden="true" />
+                                  </span>
+                                  {l}
+                                </a>
+                              </li>
                             ))}
                           </ul>
                         </div>
 
                         <div className="mega__col">
                           <h3 className="mega__heading">Par durée</h3>
-                          <ul className="mega__list">
+                          <ul className="mega__list mega__list--chips">
                             {DUREES.map(({ key, label: l }) => (
                               <li key={key}>
                                 <a
@@ -259,7 +334,7 @@ export default function Navbar({
 
                         <div className="mega__col">
                           <h3 className="mega__heading">Mode de travail</h3>
-                          <ul className="mega__list">
+                          <ul className="mega__list mega__list--chips">
                             {MODES.map(({ key, label: l }) => (
                               <li key={key}>
                                 <a
@@ -316,6 +391,49 @@ export default function Navbar({
                 ),
               )}
             </ul>
+
+            {/* Actions dans le panneau mobile : boutons larges avec texte (zone tactile confortable) */}
+            <div className="navbar__mobile-auth">
+              {isAuthenticated ? (
+                <>
+                  <button
+                    type="button"
+                    className="navbar__mobile-btn navbar__mobile-btn--primary"
+                    onClick={goDashboard}
+                  >
+                    <LayoutDashboard size={18} aria-hidden="true" />
+                    Mon espace
+                  </button>
+                  <button
+                    type="button"
+                    className="navbar__mobile-btn"
+                    onClick={handleLogout}
+                  >
+                    <LogOut size={18} aria-hidden="true" />
+                    Se déconnecter
+                  </button>
+                </>
+              ) : (
+                <>
+                  <button
+                    type="button"
+                    className="navbar__mobile-btn navbar__mobile-btn--primary"
+                    onClick={() => openAuth("signup")}
+                  >
+                    <UserPlus size={18} aria-hidden="true" />
+                    S'inscrire
+                  </button>
+                  <button
+                    type="button"
+                    className="navbar__mobile-btn"
+                    onClick={() => openAuth("login")}
+                  >
+                    <User size={18} aria-hidden="true" />
+                    Se connecter
+                  </button>
+                </>
+              )}
+            </div>
           </nav>
 
           {/* Actions : inscription + utilisateur (icônes) */}
@@ -325,7 +443,7 @@ export default function Navbar({
                 <button
                   type="button"
                   className="navbar__icon-btn"
-                  onClick={() => navigate("/dashboard")}
+                  onClick={goDashboard}
                   aria-label="Mon espace"
                   title="Mon espace"
                 >
@@ -349,6 +467,7 @@ export default function Navbar({
                   className="navbar__icon-btn"
                   onClick={() => openAuth("signup")}
                   aria-label="S'inscrire"
+                  title="S'inscrire"
                 >
                   <UserPlus size={20} aria-hidden="true" />
                 </button>
@@ -358,6 +477,7 @@ export default function Navbar({
                   className="navbar__icon-btn"
                   onClick={() => openAuth("login")}
                   aria-label="Se connecter"
+                  title="Se connecter"
                 >
                   <User size={20} aria-hidden="true" />
                 </button>
@@ -365,6 +485,7 @@ export default function Navbar({
             )}
 
             <button
+              ref={toggleRef}
               type="button"
               className="navbar__toggle"
               onClick={toggleMenu}

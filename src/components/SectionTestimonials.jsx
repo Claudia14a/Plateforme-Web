@@ -1,4 +1,4 @@
-import { ArrowRight, Quote } from "lucide-react";
+import { Quote } from "lucide-react";
 import "../styles/SectionTestimonials.css";
 
 // Charge automatiquement les photos présentes dans src/assets/ :
@@ -30,14 +30,14 @@ const TESTIMONIALS = [
   {
     id: 2,
     text: "Nous avons recruté plusieurs stagiaires motivés et bien orientés. La qualité des profils et la rapidité du processus nous ont convaincus.",
-    name: "Marc Lefèvre",
+    name: "Sofia Alami",
     school: "Directeur RH, TechNova",
     colors: ["#12304a", "#6d28d9"],
   },
   {
     id: 3,
     text: "L'accompagnement m'a aidé à améliorer mon CV et à préparer mes entretiens. Je recommande cette plateforme à tous les étudiants.",
-    name: "Sofia Alami",
+    name: "Marc Lefèvre",
     school: "Université Cadi Ayyad",
     colors: ["#7c2d12", "#222468"],
   },
@@ -45,25 +45,15 @@ const TESTIMONIALS = [
 
 export default function SectionTestimonials({
   heading = "Témoignages de nos étudiants",
-  viewAllLabel = "View all",
-  onViewAll = () => {},
 }) {
   return (
     <section className="testimonials" aria-labelledby="testimonials-title">
       <div className="testimonials__container">
-        {/* En-tête : titre à gauche, "View all" à droite */}
+        {/* En-tête : titre */}
         <div className="testimonials__header">
           <h2 id="testimonials-title" className="testimonials__heading">
             {heading}
           </h2>
-          <button
-            type="button"
-            className="testimonials__viewall"
-            onClick={onViewAll}
-          >
-            {viewAllLabel}
-            <ArrowRight size={18} aria-hidden="true" />
-          </button>
         </div>
 
         {/* Row : 3 colonnes alignées horizontalement */}

@@ -4,7 +4,6 @@ import {
   Landmark,
   HeartPulse,
   Palette,
-  ChevronRight,
 } from "lucide-react";
 import "../styles/SectionCategories.css";
 
@@ -16,27 +15,15 @@ const CATEGORIES = [
   { icon: Palette, title: "Design", text: "58 offres" },
 ];
 
-export default function SectionCategories({
-  heading = "Top categories",
-  viewAllLabel = "View all",
-  onViewAll = () => {},
-  onSelect = () => {},
-}) {
+export default function SectionCategories({ heading = "Top categories" }) {
   return (
     <section className="categories" aria-labelledby="categories-title">
       <div className="categories__container">
-        {/* En-tête : titre à gauche, "View all" tout à droite */}
+        {/* En-tête : titre */}
         <div className="categories__header">
           <h2 id="categories-title" className="categories__heading">
             {heading}
           </h2>
-          <button
-            type="button"
-            className="categories__viewall"
-            onClick={onViewAll}
-          >
-            {viewAllLabel}
-          </button>
         </div>
 
         {/* Row : 5 colonnes alignées horizontalement */}
@@ -51,15 +38,6 @@ export default function SectionCategories({
                 <h3 className="categories__title">{title}</h3>
                 <p className="categories__text">{text}</p>
               </div>
-
-              <button
-                type="button"
-                className="categories__btn"
-                onClick={() => onSelect(title)}
-                aria-label={`Voir la catégorie ${title}`}
-              >
-                <ChevronRight size={18} aria-hidden="true" />
-              </button>
             </li>
           ))}
         </ul>

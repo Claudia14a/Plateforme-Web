@@ -33,21 +33,22 @@
   box-sizing: border-box;
 }
 
-/* Section : le container gère le chevauchement */
+/* ========== Section : le container gère le chevauchement ========== */
 .features {
   background: transparent;
   color: var(--features-text);
   font-family: var(--nav-font, 'Inter', system-ui, sans-serif);
-  padding: 0 24px 48px;
+  padding: 0 max(24px, env(safe-area-inset-left)) 48px max(24px, env(safe-area-inset-right));
   position: relative;
-  z-index: 2; /* au-dessus de la section précédente */
+  z-index: 2;
+  overflow-x: clip;
 }
 
-/* Container qui dépasse vers le haut */
+/* ========== Container qui dépasse vers le haut ========== */
 .features__container {
   position: relative;
   max-width: 1280px;
-  margin: -40px auto 0; /* chevauchement sur la section du dessus */
+  margin: -40px auto 0;
   padding: 20px 24px;
   background: var(--features-container-bg);
   border-radius: 16px;
@@ -55,34 +56,28 @@
   box-shadow: 0 8px 24px rgba(15, 25, 40, 0.06);
 }
 
-/* Row : 3 colonnes + bouton, centrés verticalement */
+/* ========== Row : 3 colonnes + bouton ========== */
 .features__row {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
-  align-items: center; /* le bouton est centré par rapport aux cards */
+  align-items: center;
   gap: 24px;
   margin: 0;
 }
 
-/* Card */
+/* ========== Card ========== */
 .features__card {
   display: flex;
   align-items: center;
   gap: 16px;
   min-width: 0;
-  height: 100%; /* toutes les cards ont la même hauteur */
+  height: 100%;
   padding: 20px 24px;
   background: var(--features-card-bg);
   border-radius: 16px;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.features__card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 12px 28px rgba(15, 25, 40, 0.12);
-}
-
-/* Icône à gauche */
 .features__icon {
   display: grid;
   place-items: center;
@@ -94,11 +89,15 @@
   color: var(--features-icon-color);
 }
 
-/* Titre + sous-titre */
+.features__body {
+  min-width: 0;
+}
+
 .features__title {
   margin: 0 0 4px;
   font-size: 1.05rem;
   font-weight: 700;
+  overflow-wrap: break-word;
 }
 
 .features__text {
@@ -106,23 +105,22 @@
   color: var(--features-muted);
   font-size: 0.92rem;
   line-height: 1.5;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
-/* Wrapper du bouton (si tu en as un) */
+/* ========== Bouton ========== */
 .features__action {
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-/* Bouton à droite */
 .features__btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  align-self: center; /* centré si le bouton est directement dans la grille */
-  height: 52px;
+  align-self: center;
+  min-height: 52px;
   padding: 0 32px;
   border: 0;
   border-radius: 15px;
@@ -133,12 +131,17 @@
   font-weight: 700;
   white-space: nowrap;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
   transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
 .features__btn:hover {
   background: var(--features-btn-bg-hover);
-  transform: translateY(-2px);
+}
+
+.features__btn:active {
+  transform: scale(0.98);
 }
 
 .features__btn:focus-visible {
@@ -146,42 +149,141 @@
   outline-offset: 3px;
 }
 
-/* Tablette : cards empilées, bouton centré en dessous */
-@media (max-width: 1024px) {
-  .features__row {
-    grid-template-columns: 1fr;
+/* Hover uniquement sur appareils avec souris (évite le hover collant au tactile) */
+@media (hover: hover) {
+  .features__card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(15, 25, 40, 0.12);
   }
 
-  .features__action {
-    justify-self: center;
-  }
-
-  .features__row > .features__btn {
-    justify-self: center;
+  .features__btn:hover {
+    transform: translateY(-2px);
   }
 }
 
-/* Mobile */
+/* ========================================================
+   LAPTOP : 3 cards en grille, bouton dessous
+   ======================================================== */
+
+@media (min-width: 1025px) and (max-width: 1200px) {
+  .features__container {
+    margin-top: 32px;
+  }
+
+  .features__row {
+    gap: 16px;
+  }
+
+  .features__card {
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .features__btn {
+    padding: 0 24px;
+  }
+}
+
+/* ========================================================
+   TABLETTE (721px – 1024px) : 3 cards en grille, bouton dessous
+   ======================================================== */
+@media (max-width: 1024px) {
+  .features__container {
+    margin-top: 32px;
+  }
+
+  .features__row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .features__card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 18px;
+  }
+
+  .features__action {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ========================================================
+   MOBILE (<= 720px) : tout en une colonne
+   ======================================================== */
 @media (max-width: 720px) {
   .features {
-    padding: 0 16px 32px;
+    padding: 0 max(16px, env(safe-area-inset-left)) 32px max(16px, env(safe-area-inset-right));
   }
 
   .features__container {
     margin-top: -30px;
-    padding: 16px;
+    padding: 12px;
   }
 
-  .features__action,
-  .features__btn {
+  .features__row {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  /* retour au format horizontal icône + texte */
+  .features__card {
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+  }
+
+  .features__icon {
+    width: 44px;
+    height: 44px;
+  }
+
+  .features__title {
+    font-size: 1rem;
+  }
+
+  .features__text {
+    font-size: 0.9rem;
+  }
+
+  /* bouton pleine largeur, facile à toucher */
+  .features__action {
+    grid-column: auto;
     width: 100%;
   }
 
-  .features__row > .features__btn {
-    justify-self: stretch;
+  .features__btn {
+    width: 100%;
   }
 }
 
+/* ========================================================
+   TRÈS PETITS ÉCRANS (<= 360px)
+   ======================================================== */
+@media (max-width: 360px) {
+  .features {
+    padding-inline: 12px;
+  }
+
+  .features__container {
+    padding: 10px;
+  }
+
+  .features__card {
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .features__btn {
+    padding: 0 20px;
+    white-space: normal;
+    text-align: center;
+  }
+}
+
+/* ========== Accessibilité ========== */
 @media (prefers-reduced-motion: reduce) {
   .features * {
     transition: none !important;

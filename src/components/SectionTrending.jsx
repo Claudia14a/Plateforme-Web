@@ -1,4 +1,3 @@
-import { ArrowRight } from "lucide-react";
 import "../styles/SectionTrending.css";
 import tredingimg1 from '../assets/trending-1.png'
 import tredingimg2 from '../assets/trending-2.png'
@@ -37,22 +36,16 @@ const COURSES = [
 ];
 
 export default function SectionTrending({
-  heading = "Trending Courses",
-  viewAllLabel = "View all",
-  onViewAll = () => {},
+  heading = "Offre populaires",
 }) {
   return (
     <section className="trending" aria-labelledby="trending-title">
       <div className="trending__container">
-        {/* En-tête : titre à gauche, "View all" à droite */}
+        {/* En-tête : titre */}
         <div className="trending__header">
           <h2 id="trending-title" className="trending__heading">
             {heading}
           </h2>
-          <button type="button" className="trending__viewall" onClick={onViewAll}>
-            {viewAllLabel}
-            <ArrowRight size={18} aria-hidden="true" />
-          </button>
         </div>
 
         {/* Row : 4 colonnes alignées horizontalement */}

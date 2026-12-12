@@ -14,46 +14,64 @@
   }
 }
 
-/* Section */
+.trending,
+.trending *,
+.trending *::before,
+.trending *::after {
+  box-sizing: border-box;
+}
+
+/* Police unique, identique aux autres sections */
+.trending,
+.trending button {
+  font-family: var(--nav-font, 'Inter', system-ui, sans-serif);
+}
+
+/* ========== Section (espace du haut réduit) ========== */
 .trending {
   background: var(--trending-bg);
   color: var(--trending-text);
-  font-family: var(--nav-font, 'Inter', system-ui, sans-serif);
-  padding: 72px 0;
+  padding: 16px 0 56px;
+  overflow-x: clip;
 }
 
-/* Container */
+/* ========== Container ========== */
 .trending__container {
-  max-width: 1280px;
+  --trending-gutter: max(24px, env(safe-area-inset-left));
+  max-width: 1180px;
   margin: 0 auto;
-  padding: 0 24px;
+  padding-inline: var(--trending-gutter);
 }
 
-/* En-tête : titre à gauche, bouton à droite */
+/* ========== En-tête ========== */
 .trending__header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 32px;
+  margin-bottom: 24px;
 }
 
 .trending__heading {
   margin: 0;
-  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  font-size: clamp(1.7rem, 2.6vw, 2.3rem);
+  font-family: var(--nav-font, 'Inter', system-ui, sans-serif);
+  font-size: clamp(1.5rem, 2.6vw, 2.2rem);
   font-weight: 700;
   line-height: 1.2;
+  overflow-wrap: break-word;
+  text-wrap: balance;
 }
 
 .trending__viewall {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
   gap: 8px;
-  height: 46px;
+  min-height: 46px;
   padding: 0 22px;
   border: 1px solid var(--trending-border);
-  border-radius: 15px; /* bouton arrondi */
+  border-radius: 15px;
   background: transparent;
   color: var(--trending-text);
   font: inherit;
@@ -61,10 +79,12 @@
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
   transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
-.trending__viewall:hover {
+.trending__viewall:active {
   background: var(--trending-accent);
   border-color: var(--trending-accent);
   color: var(--trending-on-accent);
@@ -75,23 +95,24 @@
   outline-offset: 3px;
 }
 
-/* Row : 4 colonnes alignées horizontalement */
+/* ========== Row : 4 colonnes ========== */
 .trending__row {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 24px;
+  gap: 20px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-/* Card avec image en arrière-plan */
+/* ========== Card avec image en arrière-plan ========== */
 .trending__card {
   position: relative;
   display: flex;
   align-items: flex-end;
+  min-width: 0;
   aspect-ratio: 4 / 5;
-  padding: 24px;
+  padding: 22px;
   border-radius: 20px;
   overflow: hidden;
   color: #ffffff;
@@ -108,19 +129,15 @@
   inset: 0;
   background: linear-gradient(
     to top,
-    rgba(14, 20, 40, 0.9) 0%,
-    rgba(14, 20, 40, 0.45) 50%,
+    rgba(14, 20, 40, 0.92) 0%,
+    rgba(14, 20, 40, 0.5) 50%,
     rgba(14, 20, 40, 0) 100%
   );
 }
 
-.trending__card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 16px 32px rgba(15, 25, 40, 0.22);
-}
-
 .trending__body {
-  position: relative; /* au-dessus du voile */
+  position: relative;
+  min-width: 0;
 }
 
 .trending__title {
@@ -128,6 +145,7 @@
   font-size: 1.2rem;
   font-weight: 700;
   line-height: 1.25;
+  overflow-wrap: break-word;
 }
 
 .trending__text {
@@ -135,32 +153,154 @@
   color: #eef5fb;
   font-size: 0.92rem;
   line-height: 1.5;
+  overflow-wrap: break-word;
 }
 
-/* Tablette : 2 colonnes */
+/* Hover uniquement sur appareils avec souris */
+@media (hover: hover) {
+  .trending__viewall:hover {
+    background: var(--trending-accent);
+    border-color: var(--trending-accent);
+    color: var(--trending-on-accent);
+  }
+
+  .trending__card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 32px rgba(15, 25, 40, 0.22);
+  }
+}
+
+/* ========================================================
+   LAPTOP (1025px – 1200px)
+   ======================================================== */
+@media (min-width: 1025px) and (max-width: 1200px) {
+  .trending__row {
+    gap: 16px;
+  }
+
+  .trending__card {
+    padding: 18px;
+  }
+
+  .trending__title {
+    font-size: 1.1rem;
+  }
+}
+
+/* ========================================================
+   TABLETTE (721px – 1024px) : 2 colonnes
+   ======================================================== */
 @media (max-width: 1024px) {
   .trending {
-    padding: 56px 0;
+    padding: 12px 0 48px;
   }
 
   .trending__row {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-/* Mobile : 1 colonne */
-@media (max-width: 560px) {
-  .trending__row {
-    grid-template-columns: 1fr;
+    gap: 18px;
   }
 
   .trending__card {
+    aspect-ratio: 1 / 1;
+  }
+}
+
+/* ========================================================
+   MOBILE (<= 720px) : carrousel horizontal avec accroche
+   ======================================================== */
+@media (max-width: 720px) {
+  .trending {
+    padding: 8px 0 40px;
+  }
+
+  .trending__container {
+    --trending-gutter: max(16px, env(safe-area-inset-left));
+  }
+
+  .trending__header {
+    margin-bottom: 18px;
+  }
+
+  .trending__viewall {
+    min-height: 44px;
+    padding: 0 16px;
+    font-size: 0.9rem;
+  }
+
+  /* Le carrousel déborde jusqu'aux bords de l'écran */
+  .trending__row {
+    display: flex;
+    gap: 14px;
+    margin-inline: calc(-1 * var(--trending-gutter));
+    padding-inline: var(--trending-gutter);
+    padding-bottom: 6px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--trending-gutter);
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .trending__row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .trending__card {
+    flex: 0 0 78%;
+    max-width: 320px;
+    aspect-ratio: 4 / 5;
+    padding: 20px;
+    border-radius: 18px;
+    scroll-snap-align: start;
+  }
+
+  .trending__title {
+    font-size: 1.1rem;
+  }
+
+  .trending__text {
+    font-size: 0.9rem;
+  }
+}
+
+/* ========================================================
+   TRÈS PETITS ÉCRANS (<= 360px)
+   ======================================================== */
+@media (max-width: 360px) {
+  .trending__container {
+    --trending-gutter: 12px;
+  }
+
+  .trending__heading {
+    font-size: 1.35rem;
+  }
+
+  .trending__viewall {
+    padding: 0 12px;
+  }
+
+  .trending__card {
+    flex-basis: 84%;
+    padding: 16px;
+  }
+}
+
+/* ========== Paysage mobile (faible hauteur) ========== */
+@media (max-height: 480px) and (orientation: landscape) and (max-width: 1024px) {
+  .trending__card {
+    flex-basis: 46%;
     aspect-ratio: 4 / 3;
   }
 }
 
+/* ========== Accessibilité ========== */
 @media (prefers-reduced-motion: reduce) {
   .trending * {
     transition: none !important;
+  }
+
+  .trending__row {
+    scroll-behavior: auto;
   }
 }

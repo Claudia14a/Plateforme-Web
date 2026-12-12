@@ -1,4 +1,3 @@
-import { ArrowRight, ArrowUpRight } from "lucide-react";
 import imgCourse1 from '../assets/courses-1.jpg'
 import imgCourse2 from '../assets/courses-2.jpg'
 import imgCourse3 from '../assets/courses-3.jpg'
@@ -38,9 +37,6 @@ const COURSES = [
 
 export default function SectionCourses({
   heading = "Offres de stage populaires",
-  viewAllLabel = "Voir tout",
-  onViewAll = () => {},
-  onCourseClick = () => {},
 }) {
   return (
     <section
@@ -49,15 +45,11 @@ export default function SectionCourses({
       aria-labelledby="courses-title"
     >
       <div className="courses__container">
-        {/* En-tête : titre à gauche, "Voir tout" à droite */}
+        {/* En-tête : titre */}
         <div className="courses__header">
           <h2 id="courses-title" className="courses__heading">
             {heading}
           </h2>
-          <button type="button" className="courses__viewall" onClick={onViewAll}>
-            {viewAllLabel}
-            <ArrowRight size={18} aria-hidden="true" />
-          </button>
         </div>
 
         {/* Row : 4 colonnes alignées horizontalement */}
@@ -75,14 +67,6 @@ export default function SectionCourses({
                 <h3 className="courses__title">{course.title}</h3>
                 <p className="courses__text">{course.text}</p>
               </div>
-              <button
-                type="button"
-                className="courses__icon-btn"
-                onClick={() => onCourseClick(course)}
-                aria-label={`Voir ${course.title}`}
-              >
-                <ArrowUpRight size={20} aria-hidden="true" />
-              </button>
             </li>
           ))}
         </ul>

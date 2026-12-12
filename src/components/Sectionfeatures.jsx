@@ -19,10 +19,7 @@ const ITEMS = [
   },
 ];
 
-export default function SectionFeatures({
-  ctaLabel = "Search Courses",
-  onCtaClick = () => {},
-}) {
+export default function SectionFeatures() {
   return (
     <section className="features" aria-label="Nos points forts">
       <div className="features__container">
@@ -39,13 +36,6 @@ export default function SectionFeatures({
               </div>
             </div>
           ))}
-
-          {/* Bouton à droite */}
-          <div className="features__action">
-            <button type="button" className="features__btn" onClick={onCtaClick}>
-              {ctaLabel}
-            </button>
-          </div>
         </div>
       </div>
     </section>

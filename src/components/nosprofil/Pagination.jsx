@@ -1,5 +1,5 @@
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import "../../styles/Pagination.css";
+import "../../styles/nosprofil/Pagination.css";
 
 // Pages à afficher : première, dernière, page courante et ses voisines,
 // avec des points de suspension entre les groupes.

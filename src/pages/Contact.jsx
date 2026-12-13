@@ -2,7 +2,7 @@ import { Check } from "lucide-react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import MessageForm from "../components/MessageForm";
-import { CONTACT_INFO } from "../data/contact";
+import { CONTACT_INFO } from "../data/Contact";
 import "../styles/Contact.css";
 
 const PROMISES = [

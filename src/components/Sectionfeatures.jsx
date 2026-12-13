@@ -1,5 +1,5 @@
 import { Briefcase, Building2, ClipboardCheck } from "lucide-react";
-import "../styles/SectionFeatures.css";
+import "../styles/Sectionfeatures.css";
 
 const ITEMS = [
   {

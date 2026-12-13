@@ -5,7 +5,7 @@ import {
   HeartPulse,
   Palette,
 } from "lucide-react";
-import "../styles/SectionCategories.css";
+import "../styles/Sectioncategories.css";
 
 const CATEGORIES = [
   { icon: Laptop, title: "Informatique", text: "120 offres" },

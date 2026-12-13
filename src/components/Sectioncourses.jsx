@@ -2,7 +2,7 @@ import imgCourse1 from '../assets/courses-1.jpg'
 import imgCourse2 from '../assets/courses-2.jpg'
 import imgCourse3 from '../assets/courses-3.jpg'
 import imgCourse4 from '../assets/courses-4.jpg'
-import "../styles/SectionCourses.css";
+import "../styles/Sectioncourses.css";
 
 const COURSES = [
   {

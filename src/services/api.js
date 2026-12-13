@@ -158,7 +158,9 @@ function refreshAccessToken() {
         body: JSON.stringify({ refresh }),
       });
       if (!res.ok) {
-        clearTokens(); // refresh expiré ou révoqué : la session est terminée
+        // La session ne se termine que si le serveur rejette vraiment le jeton.
+        // Une erreur 5xx (serveur Render en cours de réveil) ne doit pas déconnecter.
+        if (res.status === 400 || res.status === 401 || res.status === 403) clearTokens();
         return null;
       }
       const data = await res.json();

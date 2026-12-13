@@ -1,8 +1,5 @@
 import "../styles/SectionShowcase.css";
-
-// La capture d'écran se place dans public/images/laptop.jpg (aucun import :
-// pas d'erreur Vite si le fichier est absent, un dégradé s'affiche à la place).
-const screenshot = `${import.meta.env.BASE_URL}images/laptop.jpg`;
+import screenshot from "../assets/laptop.png";
 
 export default function SectionShowcase({
   title = "Suivez toutes vos candidatures en un seul endroit",
@@ -30,7 +27,7 @@ export default function SectionShowcase({
                   role="img"
                   aria-label="Aperçu du tableau de bord sur ordinateur portable"
                   style={{
-                    backgroundImage: `url(${screenshot}), linear-gradient(135deg, #222468, #0f766e)`,
+                    backgroundImage: `url("${screenshot}"), linear-gradient(135deg, #222468, #0f766e)`,
                   }}
                 />
               </div>

@@ -35,7 +35,7 @@
     overflow-x: clip;
 
     background-color: var(--hero-bg);
-    background-image: url("../assets/hero-bg.jpg");
+    background-image: url("../assets/hero-bg.jpeg");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -255,7 +255,7 @@
         padding: calc(var(--nav-height, 72px) + 48px) 0 56px;
         background-image:
             linear-gradient(var(--hero-veil), var(--hero-veil)),
-            url("../assets/hero-bg.jpg");
+            url("../assets/hero-bg.jpeg");
     }
 
     .hero__container {

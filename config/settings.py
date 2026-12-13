@@ -191,6 +191,13 @@ DEFAULT_FROM_EMAIL = config('DEFAULT_FROM_EMAIL', default=EMAIL_HOST_USER or 'no
 # URL du frontend, utilisée dans les liens des e-mails (notifications, vérification, 2FA)
 FRONTEND_URL = config('FRONTEND_URL', default='http://localhost:5173')
 
+# Double authentification par e-mail (code à 6 chiffres à la connexion et à l'inscription).
+# Si les e-mails ne partent pas encore (SMTP bloqué...), mettre TWO_FACTOR_ENABLED=False temporairement.
+TWO_FACTOR_ENABLED = config('TWO_FACTOR_ENABLED', default=True, cast=bool)
+# Mettre False (avec TWO_FACTOR_ENABLED=False) tant qu'aucun envoi d'e-mail n'est configuré,
+# sinon les comptes créés via l'inscription ne peuvent pas se connecter.
+EMAIL_VERIFICATION_REQUIRED = config('EMAIL_VERIFICATION_REQUIRED', default=True, cast=bool)
+
 UNIVERSITE_NOM = config('UNIVERSITE_NOM', default='Université')
 UNIVERSITE_ADRESSE = config('UNIVERSITE_ADRESSE', default='')
 UNIVERSITE_VILLE = config('UNIVERSITE_VILLE', default='')
